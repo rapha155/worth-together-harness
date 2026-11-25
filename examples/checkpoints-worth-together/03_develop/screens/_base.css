@@ -1,0 +1,245 @@
+/* 같이의가치 디자인 시스템 v4 토큰 (DESIGN.md 2~4장, 라이트) */
+:root {
+  /* 색 */
+  --background: #FAF7ED;
+  --surface: #FFFDF7;
+  --surface-muted: #F1ECDD;
+  --border: #D9D3C2;
+  --border-strong: #BDB6A3;
+  --ink: #242424;
+  --text: #242424;
+  --text-secondary: #4A463F;
+  --text-tertiary: #5E594F;
+  --primary: #FFDA55;
+  --marker: #FFDA55;
+  --on-marker: #242424;
+  --social: #C6B5FF;
+  --progress: #242424;
+  --accent: #FF7043;
+
+  /* 글자 (크기 / 행간) */
+  --font: "Noto Sans KR", sans-serif;
+  --title: 20px;   --title-lh: 28px;
+  --body: 16px;    --body-lh: 24px;
+  --caption: 13px; --caption-lh: 18px;
+
+  /* 여백 */
+  --tight: 4px;
+  --related: 8px;
+  --label: 12px;
+  --row: 16px;
+  --page-top: 16px;
+  --gutter: 20px;
+  --header: 32px;
+  --section: 40px;
+  --page-bottom: 40px;
+
+  /* 선 */
+  --hairline: 0.5px;
+  --rule: 1px;
+  --shadow: 2px 2px 0 0 var(--ink);
+
+  --tabbar-h: 80px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 390px;
+  height: 844px;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--body);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  position: relative;
+  word-break: keep-all; /* KoText: 한글은 어절 단위로 줄바꿈 */
+}
+
+button, a { font: inherit; color: inherit; text-decoration: none; background: none; border: 0; cursor: pointer; }
+
+.screen {
+  height: calc(844px - var(--tabbar-h));
+  overflow: hidden;
+  padding: var(--page-top) var(--gutter) var(--page-bottom);
+}
+
+/* 글자 단계 */
+.t-title { font-size: var(--title); line-height: var(--title-lh); font-weight: 600; }
+.t-row   { font-size: var(--body); line-height: var(--body-lh); font-weight: 600; }
+.t-body  { font-size: var(--body); line-height: var(--body-lh); font-weight: 400; }
+.t-cap   { font-size: var(--caption); line-height: var(--caption-lh); font-weight: 400; color: var(--text-secondary); }
+.t-cap-m { font-size: var(--caption); line-height: var(--caption-lh); font-weight: 500; color: var(--text-secondary); }
+
+/* 형광펜 Highlight */
+.highlight { background: var(--marker); color: var(--on-marker); padding: 0 2px; border-radius: 4px; }
+
+/* 꼭지 제목 GroupLabel */
+.group-label {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  min-height: 48px;
+  font-size: var(--caption); line-height: var(--caption-lh); font-weight: 600; color: var(--text-secondary);
+}
+.group-label .num { margin-right: var(--related); }
+.group-label + * { margin-top: var(--label); }
+
+.section { margin-top: var(--section); }
+.section-divider {
+  border: 0; border-top: var(--rule) solid var(--border-strong);
+  margin: calc(var(--section) / 2) 0;
+}
+.section-divider + .section { margin-top: 0; }
+
+/* 줄 묶음 RowGroup */
+.row-group { border-top: var(--hairline) solid var(--border); }
+.row-group > * { border-bottom: var(--hairline) solid var(--border); }
+
+/* 오늘 한 줄 TaskRow */
+.task-row { display: flex; align-items: center; gap: var(--label); padding: var(--label) 0; min-height: 72px; }
+/* 줄 안 버튼·체크는 모든 줄에서 같은 자리, 같은 너비 (my-criteria 3 예외) */
+.task-row > .btn, .task-row > .done-check { width: 104px; }
+.task-row .text { flex: 1; display: flex; flex-direction: column; gap: var(--tight); }
+
+/* 메뉴 줄 AppListRow */
+.list-row {
+  display: flex; align-items: center; gap: var(--label);
+  min-height: 48px; padding: var(--related) 0; width: 100%; text-align: left;
+}
+.list-row .text { flex: 1; display: flex; flex-direction: column; gap: var(--tight); }
+.list-row .value { font-size: var(--body); color: var(--text-secondary); margin-right: var(--tight); }
+.chevron { width: 20px; height: 20px; color: var(--text-secondary); flex: none; }
+
+/* 버튼 */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; min-width: 72px; padding: 0 var(--row);
+  border-radius: 999px;
+  font-size: var(--body); line-height: var(--body-lh); font-weight: 600;
+  flex: none;
+}
+.btn-primary { background: var(--primary); color: var(--ink); border: var(--rule) solid var(--ink); box-shadow: var(--shadow); }
+.btn-secondary { color: var(--text); border: var(--rule) solid var(--border-strong); } /* DESIGN 부품 표: 면 없이 회색 1px 테두리 */
+/* TaskRow record: 연한 면 [기록] (DESIGN 6장) */
+.btn-record { background: var(--surface-muted); color: var(--text); border: var(--rule) solid var(--border-strong); }
+/* BottomCta 보조 버튼: 테두리 없는 연한 면 (DESIGN BottomCta "글자/연한 면 보조 버튼") */
+.btn-muted { background: var(--surface-muted); color: var(--text); }
+.btn-block { width: 100%; }
+
+/* 링크 AppLink */
+.link {
+  display: inline-flex; align-items: center; min-height: 48px;
+  font-size: var(--caption); line-height: var(--caption-lh); font-weight: 500; color: var(--text-secondary);
+}
+.link.strong { font-weight: 600; color: var(--text); }
+
+/* 완료 체크 */
+.done-check {
+  width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; flex: none;
+}
+.done-check span {
+  width: 24px; height: 24px; border-radius: 4px; background: var(--progress); color: var(--background);
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* 칸 막대 SegmentProgress */
+.segments { display: flex; gap: var(--related); }
+.segments i { flex: 1; height: 8px; border: var(--rule) solid var(--ink); border-radius: 999px; }
+.segments i.done { background: var(--marker); }
+.segments i.pending { background: repeating-linear-gradient(135deg, var(--surface-muted) 0 4px, var(--surface) 4px 8px); } /* 확인 중 칸: 빗금 (PendingBadge 와 같은 무늬) */
+
+/* 그룹 진행 막대 ProgressMeter */
+.meter { height: 12px; border: var(--rule) solid var(--ink); border-radius: 999px; overflow: hidden; }
+.meter > i { display: block; height: 100%; background: var(--marker); }
+
+/* 그림 자리 */
+[data-illust] { flex: none; border: var(--rule) dashed var(--border-strong); border-radius: 8px; }
+.illust-36 { width: 36px; height: 36px; }
+
+/* 말풍선 CharacterBubble */
+.bubble {
+  position: relative; display: inline-block;
+  padding: var(--related) var(--label);
+  background: var(--background); border: var(--rule) solid var(--ink); border-radius: 14px;
+  font-size: var(--caption); line-height: var(--caption-lh); font-weight: 500;
+}
+.bubble::after {
+  content: ""; position: absolute; bottom: -6px; right: 28px; width: 10px; height: 10px;
+  background: var(--background); border-right: var(--rule) solid var(--ink); border-bottom: var(--rule) solid var(--ink);
+  transform: rotate(45deg);
+}
+
+/* 공지 띠 */
+.notice { border-left: 3px solid var(--social); padding: var(--tight) 0 var(--tight) var(--label); }
+
+/* 읽지 않음 점 */
+.unread { width: 10px; height: 10px; border-radius: 50%; background: var(--social); border: var(--rule) solid var(--ink); flex: none; }
+
+/* 아이콘 버튼 (앱바) */
+.icon-btn { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; margin-left: -12px; }
+.icon-btn svg { width: 24px; height: 24px; }
+
+/* 하단 고정 버튼 BottomCta */
+.bottom-cta { position: absolute; left: 0; right: 0; bottom: var(--tabbar-h); padding: var(--related) var(--gutter) var(--row); }
+
+/* 하단 탭바 */
+.tabbar {
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--tabbar-h);
+  display: flex; padding: 0 var(--related) var(--row);
+  background: var(--background);
+}
+.tabbar a {
+  flex: 1; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--tight);
+  font-size: var(--caption); line-height: var(--caption-lh); font-weight: 500; color: var(--text-secondary); position: relative;
+}
+.tabbar a[aria-current="page"] { color: var(--text); font-weight: 600; }
+.tabbar svg { width: 24px; height: 24px; }
+.tabbar .unread { position: absolute; top: 6px; left: calc(50% + 8px); }
+.group-label .link { align-items: flex-end; }
+
+/* 구간 끝 줄 선과 SectionDivider 가 겹쳐 두 줄로 보이지 않게: 다음에 구간 선이 오면 마지막 줄 아래 선을 뺀다 */
+.section:has(+ .section-divider) .row-group > :last-child { border-bottom: 0; }
+
+/* 탭바 없는 흐름 화면 (입력·확인) */
+.screen.full { height: 844px; padding-top: 0; }
+.appbar { height: 56px; display: flex; align-items: center; }
+.bottom-cta.no-tabbar { bottom: 0; padding-bottom: calc(var(--row) + 34px); } /* 34 = 아이폰 아래 안전 영역 */
+/* 공개 대상 줄: 주 버튼 바로 위, 간격 related 8 (my-criteria 4-a) */
+.bottom-cta .audience {
+  display: flex; align-items: center; justify-content: center; gap: var(--tight);
+  min-height: 48px; margin-bottom: var(--related);
+}
+.bottom-cta .audience svg { width: 14px; height: 14px; flex: none; }
+.bottom-cta .pair { display: flex; gap: var(--related); }
+.bottom-cta .pair .btn { flex: 1; }
+
+/* 질문 머리글 QuestionHeader */
+.q-head { margin-top: var(--related); display: flex; flex-direction: column; gap: var(--tight); }
+
+/* 확인 중 PendingBadge: 빗금 + 시계 + "확인 중" */
+.pending-badge {
+  display: inline-flex; align-items: center; gap: var(--tight);
+  padding: var(--tight) var(--related); border: var(--hairline) solid var(--border); border-radius: 999px;
+  background: repeating-linear-gradient(135deg, var(--surface-muted) 0 4px, var(--surface) 4px 8px);
+  font-size: var(--caption); line-height: var(--caption-lh); font-weight: 500; color: var(--text);
+}
+.pending-badge svg { width: 18px; height: 18px; }
+
+/* 빠른 값 칩 QuickChips */
+.chips { display: flex; gap: var(--related); flex-wrap: wrap; }
+.chip {
+  min-height: 48px; padding: 0 var(--row); border-radius: 999px;
+  border: var(--rule) solid var(--border-strong);
+  font-size: var(--caption); line-height: var(--caption-lh); font-weight: 500; color: var(--text);
+}
+.chip[aria-pressed="true"] { background: var(--surface-muted); border-color: var(--ink); font-weight: 600; }
+
+/* −/숫자/+ AppStepper */
+.stepper { display: flex; align-items: center; justify-content: space-between; border-bottom: var(--rule) solid var(--border-strong); padding-bottom: var(--related); }
+.stepper .step { width: 48px; height: 48px; border-radius: 999px; border: var(--rule) solid var(--border-strong); display: inline-flex; align-items: center; justify-content: center; }
+.stepper .step svg { width: 20px; height: 20px; }
+
+/* 줄 안 작은 아이콘 + 글 */
+.with-icon { display: inline-flex; align-items: center; gap: var(--tight); }
+.with-icon svg { width: 14px; height: 14px; flex: none; }

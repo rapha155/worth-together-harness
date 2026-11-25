@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>05 기록 입력 · 책 읽기</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  /* 공개 대상 줄: 위 질문·칸과 같은 왼쪽 x20 에 맞춤 (my-criteria 7-c) */
+  .bottom-cta .audience { justify-content: flex-start; }
+  .body { margin-top: var(--header); display: flex; flex-direction: column; gap: var(--row); }
+  .pages { display: flex; align-items: flex-end; gap: var(--related); }
+  .pages .sep { min-height: 48px; display: flex; align-items: center; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<!--
+  화면 메모 · 주 버튼 [20쪽 기록]을 누른 뒤 갈림 (브리프 v4.7)
+  - 주 버튼을 누르고 1초 안에 서버 답이 오면 06 을 건너뛰고 바로 04-record-result.html (오늘 20쪽 읽었어요)·04b-record-result-partial.html (오늘 10쪽 기록했어요)·14-record-not-saved.html (아직 저장 안 됐어요) 로, 1초가 지나도 답이 없으면 06-record-pending.html (저장하고 있어요) 으로 열리고 그 자리에서 확인되면 04(목표보다 적으면 04b), 거절되면 14 로 바뀌어요 (브리프 v4.9, handoff Q1)
+  - 거절(14): 오늘 기록은 끝난 미션 등으로만 거절돼요(드묾).
+    "보충 기간 지남"은 지난 날 기록에만 생겨서, 05 에서 넣은 오늘 기록이 그 이유로 바로 거절되지는 않아요. 14 예시(일요일 기록이 월요일에 도착)는 늦게 도착한 지난 날 기록이에요
+  시안의 버튼 링크는 06 하나로 둬요.
+  - 완료 자동 공유가 켜져 있고 목표를 채운 기록이 확인되면 04 대신 04c-record-result-shared.html (채팅방에 '완료했어요'만 올라갔어요, 루프 37)
+  화면 메모 · 주 버튼 이름 = 입력한 값 (루프 13 QA N-1·P3-4)
+  - 읽은 쪽 = 끝 쪽 - 시작 쪽 + 1. 시작 1 · 끝 20 → "20쪽 기록", 시작 1 · 끝 10 → "10쪽 기록"
+  - 목표보다 적어도 같은 주 버튼이에요. 확인되면 04b
+  화면 메모 · 고치기 모드는 05c (루프 32, qa N-31·N-32)
+  - 이 화면은 처음 기록 모드 하나예요(01·12·07b [기록]으로 열림). [기록 되돌리기]는 없어요
+  - 끝난 줄 [고치기], 04·04b [고치기], 01b 목표 미달 줄 [기록]은 05c-record-edit.html (읽은 쪽을 고쳐요) 로 열려요
+  화면 메모 · 입력 경계 (P3-4)
+  - 끝 쪽이 시작 쪽보다 작거나 책 이름이 비면 주 버튼이 눌리지 않아요(aria-disabled). 이름은 "기록"만
+  - 이유는 그 입력칸 바로 아래 한 줄, 보조 글자색(빨간 글자 없이): "끝 쪽은 시작 쪽과 같거나 커야 해요" / "책 이름을 적어 주세요"
+  - 쪽 칸이 비어도 같은 방식: "읽은 쪽을 적어 주세요"
+  화면 메모 · 뒤로 가기 (P2-4)
+  - 06 · 04 · 04b · 14 는 05 를 대신해 열려요(05 는 뒤에 남지 않음). 거기서 뒤로 가면 05 가 아니라 오늘 탭(12 · 01b)
+  - 05 의 닫기는 그대로 둬요(어디로 닫히는지는 P3-2, 이번 범위 밖)
+  화면 메모 · 공개 범위 시트로 가는 길 (루프 36, 채점표 P-8, scope 공개 범위 E)
+  - "이 기록은 나만 봐요" 줄 = 누를 수 있는 글자 줄(누름 높이 48, 끝에 꺾쇠 14) → 16-visibility-sheet.html?from=05 (누가 볼 수 있나요? 시트. from = 연 화면, 시트를 닫으면 이 화면 그대로 — 루프 37)
+  - 보이는 글·자리는 그대로(주 버튼 바로 위 줄, 자물쇠 14 + 글 + 꺾쇠 14)
+  - 앱에 넘길 한 줄: 시트의 "완료 자동 공유"는 미션 상세의 같은 설정과 같은 값(미션별, 기본 꺼짐 POL-014·RULE-06-01-04)
+-->
+<main class="screen full">
+  <nav class="appbar">
+    <a href="01-today.html" class="icon-btn" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+  </nav>
+
+  <header class="q-head">
+    <p class="t-cap-m">함께 책 읽기 · 목표 20쪽</p>
+    <h1 class="t-title">오늘 몇 쪽 읽었나요?</h1>
+  </header>
+  <div class="body">
+    <div class="field">
+      <label for="book" class="t-cap-m">책 이름</label>
+      <input id="book" type="text" value="데미안">
+    </div>
+    <div class="pages">
+      <div class="field">
+        <label for="from" class="t-cap-m">시작 쪽</label>
+        <input id="from" type="text" inputmode="numeric" value="1">
+      </div>
+      <span class="sep t-body" aria-hidden="true">~</span>
+      <div class="field">
+        <label for="to" class="t-cap-m">끝 쪽</label>
+        <input id="to" type="text" inputmode="numeric" value="20">
+      </div>
+    </div>
+  </div>
+</main>
+<div class="bottom-cta no-tabbar"><a href="16-visibility-sheet.html?from=05" class="t-cap audience" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>이 기록은 나만 봐요<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="06-record-pending.html" class="btn btn-primary btn-block">20쪽 기록</a></div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>04b 기록 결과 · 됐어요 · 목표보다 적게</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  .result { height: calc(100% - 144px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  /* 축하·주황 원·만세 없음: 캐릭터 반응은 '완료' 뒤에만 (브리프 v4.2 4-1, RULE-06-03-05). 작은 heart(응원) 48 만 제목 위에 (루프 16) */
+  .result h1 { margin-top: var(--row); }
+  .left { margin-top: var(--tight); }
+  /* 누가 보는지 두 줄 (브리프 v4 04, 기준 4-b·c) */
+  .who { margin-top: var(--related); display: flex; flex-direction: column; gap: var(--tight); color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<!--
+  화면 메모 · 목표보다 적게 기록한 날 (브리프 v4.2 4-1, 루프 13 QA N-1)
+  - 05 에서 시작 1 · 끝 10 → 주 버튼 "10쪽 기록" → 1초 안에 서버 답이 오면 06 을 건너뛰고 바로 이 화면으로, 1초가 지나도 답이 없으면 06 으로 열리고 그 자리에서 확인되면 이 화면으로 바뀌어요 (브리프 v4.9, handoff Q1)
+  - 결과 문장은 기록한 숫자, 한 줄은 목표까지 남은 쪽수만 말해요. 탓하는 말("부족해요", "실패", "미달") 없음
+  - 축하·주황 원·만세 캐릭터 없음 (캐릭터 반응은 '완료' 뒤에만, RULE-06-03-05)
+  - 캐릭터: 작은 heart(응원) 48 을 제목 위에, 주황 원 없음. 축하로 읽히지 않게 작게 (루프 16 사람 결정). 시안 그림 img/character/spider_heart.png. 앱 그림은 포즈 7개마다 따로 있어요
+  - 앱에 제안: 앱 결과 화면(result_view.dart)은 recorded 에 잉크 체크 아이콘 48 을 쓰고 캐릭터가 없어요. 캐릭터 자리는 confirmed 에만 있어요. 이 화면처럼 heart 를 쓰려면 recorded 에도 캐릭터 자리가 필요해요
+  - 기록은 남고 그룹의 읽은 쪽수 합계에는 더해지지만, 함께한 사람에는 들어가지 않아요 (D-017, TEST-06-04-03)
+  - 돌아간 01b 의 그 줄: 체크 대신 [기록] 그대로, 작은 글 "10 / 20쪽", 남은 수 그대로, 줄은 걷기 아래로 (01b 메모)
+  - 더 읽었으면 그 줄 [기록] → 05c(고치기 모드, 루프 32)가 1~10 이 채워진 채 열려요. 끝 쪽을 고쳐 저장하면 쪽수를 바꿔요(더하지 않음, 앱 record_form.dart 와 같음)
+  화면 메모 · 뒤로 가기 (P2-4)
+  - 04b 는 05 를 대신해 열려요. 안드로이드 뒤로 가기 = 주 버튼과 같게 오늘 탭(01b)으로. 값이 채워진 05 로 돌아가지 않아요
+  화면 메모 · 문구 (루프 17)
+  - 누가 보는지 문장은 문구 규칙 v1 로 줄임: 브리프 v4.2 표의 "이 기록은 나만 봐요. 가상 대학동기 독서모임에는 읽은 쪽수 합계에만 더해지고, 함께한 사람에는 들어가지 않아요" → 두 줄 "이 기록은 나만 봐요" / "그룹에는 쪽수 합계에만 더해져요". "함께한 사람에는 안 들어가요"는 "목표까지 10쪽"이 이미 말해서 뺌
+  화면 메모 · 순서 (루프 19, 채점표 v3.2 E-1, 브리프 v4.4)
+  - 결과 제목 → "목표까지 10쪽"(결과 문장의 일부, 간격 tight 4) → 바로 다음 줄 [고치기](16·본문색·600, 누름 48×48, DESIGN AppLink 결과를 고치는 글자 버튼) → 누가 보는지 세 줄 → 주 버튼 (루프 19 디렉터 정정)
+  화면 메모 · 화면 읽기 (루프 28 정리: 지금 마크업 기준 한 칸. 옛 루프 23·24 화면 읽기 메모를 합침, QA 루프 27 N-26)
+  - 캐릭터 그림 alt=""(제목이 말해서 새 정보 없음)
+  - 상태 묶음 role="status" aria-label "목표보다 적게 기록했어요"(04 "기록했어요"와 라벨만 들어도 구분돼요). 안 글(제목 "오늘 10쪽 기록했어요", "목표까지 10쪽")은 그대로 한 번 읽혀요
+  - [고치기] link "오늘 10쪽 기록 고치기"
+  - 앱에 넘길 한 줄: Semantics(liveRegion: true, label: '목표보다 적게 기록했어요'), 라벨이 안 글과 겹치지 않게
+  화면 메모 · 공개 범위 시트로 가는 길 (루프 36, 채점표 P-8, scope 공개 범위 E)
+  - "이 기록은 나만 봐요" 줄 = 누를 수 있는 글자 줄(누름 높이 48, 끝에 꺾쇠 14) → 16-visibility-sheet.html?from=04b (누가 볼 수 있나요? 시트. from = 연 화면, 시트를 닫으면 이 화면 그대로 — 루프 37)
+  - 보이는 글·자리는 그대로(결과 제목 → [고치기] → 누가 보는지 세 줄). [고치기]와 결과 문장 사이에는 줄 0개 그대로(E-1)
+  - 앱에 넘길 한 줄: 시트의 "완료 자동 공유"는 미션 상세의 같은 설정과 같은 값(미션별, 기본 꺼짐 POL-014·RULE-06-01-04)
+-->
+<main class="screen">
+  <div class="result" role="status" aria-label="목표보다 적게 기록했어요">
+    <img class="mascot-48" data-illust="mascot-heart" src="img/character/spider_heart.png" alt="">
+    <h1 class="t-title">오늘 10쪽 기록했어요</h1>
+    <p class="t-row left">목표까지 10쪽</p>
+    <a href="05c-record-edit.html" class="link fix" aria-label="오늘 10쪽 기록 고치기">고치기</a>
+    <div class="who t-body">
+      <a href="16-visibility-sheet.html?from=04b" class="who-link" aria-haspopup="dialog">이 기록은 나만 봐요<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <p>그룹에는 쪽수 합계에만 더해져요</p>
+      <p>채팅방에는 올라가지 않았어요</p>
+    </div>
+  </div>
+</main>
+<div class="bottom-cta"><a href="01b-today-after-record.html" class="btn btn-primary btn-block">오늘 할 일로 돌아가기</a></div>
+<nav class="tabbar" aria-label="하단 탭">
+  <a href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9h16M8 3v4M16 3v4"/></svg>오늘</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4c5-3 9 3 14 0v10c-5 3-9-3-14 0"/></svg>미션</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l1.5-4A8 8 0 1 1 9 18.5z"/></svg>채팅<span class="unread" aria-label="읽지 않은 소식"></span></a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20v-6h4v6M10 20V10h4v10M14 20V5h4v15"/></svg>기록</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>마이</a>
+</nav>
+</body>
+</html>

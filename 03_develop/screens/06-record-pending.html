@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>06 기록 결과 · 저장 중</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  /* 저절로 닫히지 않는 결과 화면 (브리프 v4 06). 축하·캐릭터 없음, 시계만 */
+  .result { height: calc(100% - 144px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .clock { width: 24px; height: 24px; color: var(--ink); }
+  .result h1 { margin-top: var(--row); }
+  .what { margin-top: var(--tight); }
+  /* 문장마다 한 줄 (문구 규칙 v1 4-4). 묶음 안 간격 tight 4 */
+  .note { margin-top: var(--related); display: flex; flex-direction: column; gap: var(--tight); color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<!--
+  화면 메모 · 06 이 바뀌는 때 (루프 11 QA P2-1)
+  - 06 의 쪽수는 05 에 입력한 값이에요. 보는 중에 서버가 확인하면 → 04 (목표보다 적으면 04b). 확인되는 순간의 모습은 미룬 상태
+  - 완료 자동 공유가 켜져 있고 목표를 채운 기록이면 04 대신 04c-record-result-shared.html (채팅방에 '완료했어요'만 올라갔어요, 루프 37)
+  - 확인 전에는 결과를 약속하지 않아요: "저장돼요" 대신 "연결되면 이어서 저장해요" (브리프 v4.2, 제목과 같은 동사)
+  - 06 을 보는 중에 서버가 거절하면 → 06 자리에 14-record-not-saved.html (아직 저장 안 됐어요). 조용히 닫히지 않아요
+  - 앱을 닫은 뒤 거절되면 → 다시 열 때 첫 화면에 14 (12 메모 참고)
+    · 이건 지금 앱에 없는 새 동작 제안이에요. 지금 앱은 기록 탭·미션 상세에 빨간 "다시 확인"만 보여요. 실제로 넣을지는 앱 폴더에서 정해요
+  화면 메모 · 뒤로 가기 (P2-4)
+  - 06 은 05 를 대신해 열려요. 안드로이드 뒤로 가기 = 주 버튼과 같게 오늘 탭(12)으로. 값이 채워진 05 로 돌아가지 않아요(같은 기록 두 번 막기)
+  화면 메모 · 문구 (루프 17)
+  - 안내 세 문장은 문구 규칙 v1 로 줄임: 한 문단이던 브리프 v4.2 표 문장을 문장마다 한 줄로 나누고, 셋째 줄은 브리프 v4.3 대로 "저장하지 못하면 알려 드려요"
+  화면 메모 · 화면 읽기 (루프 23, QA N-19)
+  - 시계 그림은 이미 aria-hidden. 상태 묶음 aria-label 은 짧은 상태 이름만, 안 글은 그대로 한 번 읽혀요
+  - 앱에 넘길 메모: Flutter `Semantics(liveRegion)` 라벨이 안 글과 겹치지 않게
+  화면 메모 · 공개 범위 시트로 가는 길 (루프 36, 채점표 P-8, scope 공개 범위 E)
+  - "이 기록은 나만 봐요" 줄 = 누를 수 있는 글자 줄(누름 높이 48, 끝에 꺾쇠 14) → 16-visibility-sheet.html?from=06 (누가 볼 수 있나요? 시트. from = 연 화면, 시트를 닫으면 이 화면 그대로 — 루프 37)
+  - 보이는 글·자리는 그대로(주 버튼 바로 위 줄, 자물쇠 14 + 글 + 꺾쇠 14)
+  - 앱에 넘길 한 줄: 시트의 "완료 자동 공유"는 미션 상세의 같은 설정과 같은 값(미션별, 기본 꺼짐 POL-014·RULE-06-01-04)
+-->
+<main class="screen">
+  <div class="result" role="status" aria-live="polite" aria-label="저장하고 있어요">
+    <svg class="clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+    <h1 class="t-title">저장하고 있어요</h1>
+    <p class="t-row what"><span class="nowrap">함께 책 읽기</span> · 20쪽</p>
+    <div class="t-body note">
+      <p>연결되면 이어서 저장해요</p>
+      <p>앱을 닫아도 돼요</p>
+      <p>저장하지 못하면 알려 드려요</p>
+    </div>
+  </div>
+</main>
+<div class="bottom-cta"><a href="16-visibility-sheet.html?from=06" class="t-cap audience" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>이 기록은 나만 봐요<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="12-today-pending-row.html" class="btn btn-primary btn-block">오늘 할 일로 돌아가기</a></div>
+<nav class="tabbar" aria-label="하단 탭">
+  <a href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9h16M8 3v4M16 3v4"/></svg>오늘</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4c5-3 9 3 14 0v10c-5 3-9-3-14 0"/></svg>미션</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l1.5-4A8 8 0 1 1 9 18.5z"/></svg>채팅<span class="unread" aria-label="읽지 않은 소식"></span></a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20v-6h4v6M10 20V10h4v10M14 20V5h4v15"/></svg>기록</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>마이</a>
+</nav>
+</body>
+</html>

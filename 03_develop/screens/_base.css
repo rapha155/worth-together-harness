@@ -1,0 +1,341 @@
+/* 같이의가치 디자인 시스템 v4 토큰 (DESIGN.md 2~4장, 라이트) */
+:root {
+  /* 색 */
+  --background: #FAF7ED;
+  --surface: #FFFDF7;
+  --surface-muted: #F1ECDD;
+  --border: #D9D3C2;
+  --border-strong: #BDB6A3;
+  --ink: #242424;
+  --text: #242424;
+  --text-secondary: #4A463F;
+  --text-tertiary: #5E594F;
+  --primary: #FFDA55;
+  --marker: #FFDA55;
+  --on-marker: #242424;
+  --social: #C6B5FF;
+  --progress: #242424;
+  --accent: #FF7043;
+
+  /* 글자 (크기 / 행간) */
+  --font: "Noto Sans KR", sans-serif;
+  --title: 20px;   --title-lh: 28px;
+  --body: 16px;    --body-lh: 24px;
+  --caption: 13px; --caption-lh: 18px;
+
+  /* 여백 */
+  --tight: 4px;
+  --related: 8px;
+  --label: 12px;
+  --row: 16px;
+  --page-top: 16px;
+  --gutter: 20px;
+  --header: 32px;
+  --section: 40px;
+  --page-bottom: 40px;
+
+  /* 선 */
+  --hairline: 0.5px;
+  --rule: 1px;
+  --shadow: 2px 2px 0 0 var(--ink);
+
+  --tabbar-h: 80px;
+
+  /* 시트 뒤 가림막 (DESIGN 2장: 반투명 예외는 overlayPressed 와 scrim 뿐). 색은 다크 background 토큰 #1C1B18 */
+  --scrim: rgba(28, 27, 24, 0.5);
+}
+
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 390px;
+  height: 844px;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--body);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  position: relative;
+  word-break: keep-all; /* KoText: 한글은 어절 단위로 줄바꿈 */
+}
+
+button, a { font: inherit; color: inherit; text-decoration: none; background: none; border: 0; cursor: pointer; }
+
+.screen {
+  height: calc(844px - var(--tabbar-h));
+  overflow: hidden;
+  padding: var(--page-top) var(--gutter) var(--page-bottom);
+}
+
+/* 글자 단계 */
+.t-title { font-size: var(--title); line-height: var(--title-lh); font-weight: 600; }
+.t-row   { font-size: var(--body); line-height: var(--body-lh); font-weight: 600; }
+.t-body  { font-size: var(--body); line-height: var(--body-lh); font-weight: 400; }
+.t-cap   { font-size: var(--caption); line-height: var(--caption-lh); font-weight: 400; color: var(--text-secondary); }
+.t-cap-m { font-size: var(--caption); line-height: var(--caption-lh); font-weight: 500; color: var(--text-secondary); }
+
+/* 형광펜 Highlight */
+.highlight { background: var(--marker); color: var(--on-marker); padding: 0 var(--tight); border-radius: 4px; }
+
+/* 꼭지 제목 GroupLabel */
+.group-label {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  min-height: 48px;
+  font-size: var(--caption); line-height: var(--caption-lh); font-weight: 600; color: var(--text-secondary);
+}
+.group-label .num { margin-right: var(--related); }
+.group-label + * { margin-top: var(--label); }
+
+.section { margin-top: var(--section); }
+.section-divider {
+  border: 0; border-top: var(--rule) solid var(--border-strong);
+  margin: calc(var(--section) / 2) 0;
+}
+.section-divider + .section { margin-top: 0; }
+
+/* 줄 묶음 RowGroup */
+.row-group { border-top: var(--hairline) solid var(--border); }
+.row-group > * { border-bottom: var(--hairline) solid var(--border); }
+
+/* 오늘 한 줄 TaskRow */
+.task-row { display: flex; align-items: center; gap: var(--label); padding: var(--label) 0; min-height: 72px; }
+/* 줄 안 버튼·체크는 모든 줄에서 같은 자리, 같은 너비 (my-criteria 3 예외) */
+.task-row > .btn, .task-row > .done-check { width: 104px; }
+.task-row .text { flex: 1; display: flex; flex-direction: column; gap: var(--tight); }
+
+/* 메뉴 줄 AppListRow */
+.list-row {
+  display: flex; align-items: center; gap: var(--label);
+  min-height: 48px; padding: var(--related) 0; width: 100%; text-align: left;
+}
+.list-row .text { flex: 1; display: flex; flex-direction: column; gap: var(--tight); }
+.list-row .value { font-size: var(--body); color: var(--text-secondary); margin-right: var(--tight); }
+.chevron { width: 20px; height: 20px; color: var(--text-secondary); flex: none; }
+
+/* 버튼 */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; min-width: 72px; padding: 0 var(--row);
+  border-radius: 999px;
+  font-size: var(--body); line-height: var(--body-lh); font-weight: 600;
+  flex: none;
+}
+.btn-primary { background: var(--primary); color: var(--ink); border: var(--rule) solid var(--ink); box-shadow: var(--shadow); }
+.btn-secondary { color: var(--text); border: var(--rule) solid var(--border-strong); } /* DESIGN 부품 표: 면 없이 회색 1px 테두리 */
+/* TaskRow record: 연한 면 [기록] (DESIGN 6장) */
+.btn-record { background: var(--surface-muted); color: var(--text); border: var(--rule) solid var(--border-strong); }
+/* BottomCta 보조 버튼: 테두리 없는 연한 면 (DESIGN BottomCta "글자/연한 면 보조 버튼") */
+.btn-muted { background: var(--surface-muted); color: var(--text); }
+.btn-block { width: 100%; }
+
+/* 링크 AppLink */
+.link {
+  display: inline-flex; align-items: center; min-height: 48px;
+  font-size: var(--caption); line-height: var(--caption-lh); font-weight: 500; color: var(--text-secondary);
+}
+.link.strong { font-weight: 600; color: var(--text); }
+/* 결과를 고치는 글자 버튼 (DESIGN AppLink: 16·본문색·600, 결과 문장 바로 다음 줄, 누름 48×48) */
+.link.fix { font-size: var(--body); line-height: var(--body-lh); font-weight: 600; color: var(--text); min-width: 48px; justify-content: center; }
+
+/* 완료 체크 */
+.done-check {
+  width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; flex: none;
+}
+.done-check span {
+  width: 24px; height: 24px; border-radius: 4px; background: var(--progress); color: var(--background);
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* 칸 막대 SegmentProgress */
+.segments { display: flex; gap: var(--related); }
+.segments i { flex: 1; height: 8px; border: var(--rule) solid var(--ink); border-radius: 999px; }
+.segments i.done { background: var(--marker); }
+.segments i.pending { background: repeating-linear-gradient(135deg, var(--surface-muted) 0 4px, var(--surface) 4px 8px); } /* 확인 중 칸: 빗금 (PendingBadge 와 같은 무늬) */
+
+/* 그룹 진행 막대 ProgressMeter */
+.meter { height: 12px; border: var(--rule) solid var(--ink); border-radius: 999px; overflow: hidden; }
+.meter > i { display: block; height: 100%; background: var(--marker); }
+
+/* 그림 자리 */
+[data-illust] { flex: none; border: var(--rule) dashed var(--border-strong); border-radius: 8px; }
+/* 실제 그림(캐릭터)은 점선·면 없이 그대로 (UX-14). 세로로 긴 그림이라 칸 안에 맞춰 넣음 */
+img[data-illust] { border: 0; border-radius: 0; object-fit: contain; display: block; }
+.illust-36 { width: 36px; height: 36px; }
+/* 대표 캐릭터 Mascot 크기 (루프 15·16 사람 결정). 앱 그림은 포즈 7개(original·wave·cheer·heart·check·shy·curious)마다 따로 있고, 시안은 img/character/ 에 복사본을 써요 */
+.mascot-48 { width: 48px; height: 48px; }
+.mascot-64 { width: 64px; height: 64px; }
+.mascot-112 { width: 112px; height: 112px; }
+
+/* 말풍선 CharacterBubble */
+.bubble {
+  position: relative; display: inline-block;
+  padding: var(--related) var(--label);
+  background: var(--background); border: var(--rule) solid var(--ink); border-radius: 14px;
+  font-size: var(--caption); line-height: var(--caption-lh); font-weight: 500;
+}
+.bubble::after {
+  content: ""; position: absolute; bottom: -6px; right: 28px; width: 10px; height: 10px;
+  background: var(--background); border-right: var(--rule) solid var(--ink); border-bottom: var(--rule) solid var(--ink);
+  transform: rotate(45deg);
+}
+/* 캐릭터 왼쪽 말풍선: 꼬리를 오른쪽 가운데에서 캐릭터 쪽으로 (루프 18, 오늘 탭 48 캐릭터) */
+.bubble-side::after { bottom: auto; top: calc(50% - 5px); right: -6px; transform: rotate(-45deg); }
+
+/* 공지 띠 */
+.notice { border-left: 3px solid var(--social); padding: var(--tight) 0 var(--tight) var(--label); }
+
+/* 읽지 않음 점 */
+.unread { width: 10px; height: 10px; border-radius: 50%; background: var(--social); border: var(--rule) solid var(--ink); flex: none; }
+
+/* 아이콘 버튼 (앱바) */
+.icon-btn { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; margin-left: -12px; }
+.icon-btn svg { width: 24px; height: 24px; }
+
+/* 하단 고정 버튼 BottomCta */
+.bottom-cta { position: absolute; left: 0; right: 0; bottom: var(--tabbar-h); padding: var(--related) var(--gutter) var(--row); }
+
+/* 하단 탭바 */
+.tabbar {
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--tabbar-h);
+  display: flex; padding: 0 var(--related) var(--row);
+  background: var(--background);
+}
+.tabbar a {
+  flex: 1; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--tight);
+  font-size: var(--caption); line-height: var(--caption-lh); font-weight: 500; color: var(--text-secondary); position: relative;
+}
+.tabbar a[aria-current="page"] { color: var(--text); font-weight: 600; }
+.tabbar svg { width: 24px; height: 24px; }
+.tabbar .unread { position: absolute; top: 6px; left: calc(50% + 8px); }
+.group-label .link { align-items: flex-end; }
+
+/* 구간 끝 줄 선과 SectionDivider 가 겹쳐 두 줄로 보이지 않게: 다음에 구간 선이 오면 마지막 줄 아래 선을 뺀다 */
+.section:has(+ .section-divider) .row-group > :last-child { border-bottom: 0; }
+
+/* 탭바 없는 흐름 화면 (입력·확인) */
+.screen.full { height: 844px; padding-top: 0; }
+.appbar { height: 56px; display: flex; align-items: center; }
+.bottom-cta.no-tabbar { bottom: 0; padding-bottom: calc(var(--row) + 34px); } /* 34 = 아이폰 아래 안전 영역 */
+/* 공개 대상 줄: 주 버튼 바로 위, 간격 related 8 (my-criteria 4-a) */
+.bottom-cta .audience {
+  display: flex; align-items: center; justify-content: center; gap: var(--tight);
+  min-height: 48px; margin-bottom: var(--related);
+}
+.bottom-cta .audience svg { width: 14px; height: 14px; flex: none; }
+.bottom-cta .pair { display: flex; gap: var(--related); }
+.bottom-cta .pair .btn { flex: 1; }
+
+/* 질문 머리글 QuestionHeader */
+.q-head { margin-top: var(--related); display: flex; flex-direction: column; gap: var(--tight); }
+
+/* 확인 중 PendingBadge: 빗금 + 시계 + "확인 중" */
+.pending-badge {
+  display: inline-flex; align-items: center; gap: var(--tight);
+  padding: var(--tight) var(--related); border: var(--hairline) solid var(--border); border-radius: 999px;
+  background: repeating-linear-gradient(135deg, var(--surface-muted) 0 4px, var(--surface) 4px 8px);
+  font-size: var(--caption); line-height: var(--caption-lh); font-weight: 500; color: var(--text);
+}
+.pending-badge svg { width: 18px; height: 18px; }
+
+/* 빠른 값 칩 QuickChips */
+.chips { display: flex; gap: var(--related); flex-wrap: wrap; }
+.chip {
+  min-height: 48px; padding: 0 var(--row); border-radius: 999px;
+  border: var(--rule) solid var(--border-strong);
+  font-size: var(--caption); line-height: var(--caption-lh); font-weight: 500; color: var(--text);
+}
+.chip[aria-pressed="true"] { background: var(--surface-muted); border-color: var(--ink); font-weight: 600; }
+
+/* −/숫자/+ AppStepper */
+.stepper { display: flex; align-items: center; justify-content: space-between; border-bottom: var(--rule) solid var(--border-strong); padding-bottom: var(--related); }
+.stepper .step { width: 48px; height: 48px; border-radius: 999px; border: var(--rule) solid var(--border-strong); display: inline-flex; align-items: center; justify-content: center; }
+.stepper .step svg { width: 20px; height: 20px; }
+
+/* 줄 안 작은 아이콘 + 글 */
+.with-icon { display: inline-flex; align-items: center; gap: var(--tight); }
+.with-icon svg { width: 14px; height: 14px; flex: none; }
+
+/* 입력 칸 TextField: 칸 이름(13) + 밑줄 입력(16, borderStrong 1px). 면 없음 */
+.field { display: flex; flex-direction: column; gap: var(--tight); flex: 1; }
+.field input {
+  font: inherit; color: var(--text); background: none; border: 0; border-radius: 0;
+  border-bottom: var(--rule) solid var(--border-strong);
+  min-height: 48px; width: 100%; padding: 0; font-weight: 600;
+}
+
+/* 다크 (DESIGN.md 2장 다크 칸 값만). 반투명 없이 모두 불투명 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1C1B18;
+    --surface: #24231F;
+    --surface-muted: #33312B;
+    --border: #48453B;
+    --border-strong: #5E5A4F;
+    --ink: #F3EEDF;
+    --text: #F3EEDF;
+    --text-secondary: #D3CDBC;
+    --text-tertiary: #B5AF9F;
+    --primary: #24231F;   /* 주요 버튼 면: 어두운 면 */
+    --marker: #F5DA66;
+    --on-marker: #1C1B18; /* 앱 onMarker = 다크에서 background */
+    --progress: #F3EEDF;  /* 진행·완료 = 크림 */
+    --accent: #FF8A65;
+    --shadow: 2px 2px 0 0 var(--marker);
+    --scrim: rgba(28, 27, 24, 0.7);
+  }
+  /* 주요 버튼: 어두운 면 + 노랑 글자 + 노랑 테두리·그림자 (한 색) */
+  .btn-primary { color: var(--marker); border-color: var(--marker); }
+  /* 칸 막대·진행 막대: 테두리 없이 빈 칸은 surfaceMuted */
+  .segments i, .meter { border: 0; background: var(--surface-muted); }
+  /* 시트 안 주 버튼: 시트 면(surface)과 버튼 면(primary)이 같은 값이라 marker 면을 채워 구분 (DESIGN 2장 면 행, 루프 37) */
+  .sheet .btn-primary { background: var(--marker); color: var(--on-marker); }
+}
+
+/* 줄바꿈 (문구 규칙 v1 4장): 두 줄 제목·설명은 줄 길이를 고르게, 문단은 한 낱말만 떨어지지 않게, 숫자+단위·이름은 한 덩어리 */
+.wrap-balance { text-wrap: balance; }
+.wrap-pretty { text-wrap: pretty; }
+.nowrap { white-space: nowrap; }
+
+/* 끝난 줄 할 일 (DESIGN TaskRow 하네스 결정, 전체 진단 D): 완료 체크 + 글자 버튼 "고치기"(13·본문색·터치 48), 줄 버튼 자리 104 안 */
+.done-fix {
+  width: 104px; min-height: 48px; flex: none;
+  display: flex; align-items: center; justify-content: center; gap: var(--related);
+  font-size: var(--caption); line-height: var(--caption-lh); font-weight: 500; color: var(--text);
+}
+.done-fix .check {
+  width: 24px; height: 24px; border-radius: 4px; background: var(--progress); color: var(--background);
+  display: flex; align-items: center; justify-content: center; flex: none;
+}
+
+/* 공개 범위 줄 → 16 시트 (루프 36, 채점표 P-8, scope 공개 범위 E)
+   보이는 글은 그대로, 끝에 작은 꺾쇠 14 하나(DESIGN 5장 이동 화살표, 14 = 글자 옆). 누름 높이 48.
+   결과 화면(04·04b·04c) 묶음 안에서는 누름 영역이 위 [고치기] 누름 영역과 겹치지 않게 위 -8,
+   글은 누름 영역 위에서 8 아래에 둬서 [고치기] → 첫 줄 간격이 루프 35 와 같게(루프 37, 리뷰36 사람 확인),
+   아래 줄은 원래 간격 tight 4 로 붙게 아래 -16 (DESIGN 9장 "누름 영역이 줄을 밀면 구간 여백을 뺀다")
+   꺾쇠는 글 폭 밖: 왼쪽에 꺾쇠 몫(14 + 4)만큼 비워 글의 가운데를 다른 두 줄과 같게 (DESIGN 6장 AppListRow, 루프 37) */
+.who-link {
+  display: flex; align-items: center; justify-content: center; gap: var(--tight);
+  min-height: 48px; position: relative; z-index: 1;
+  margin: calc(-1 * var(--related)) 0 calc(-1 * var(--row));
+  padding: var(--related) 0 var(--row) calc(14px + var(--tight));
+}
+.who-link svg, .audience .go { width: 14px; height: 14px; flex: none; }
+
+/* 아래쪽 시트 + 가림막 (DESIGN 5-1 시트 모서리 20) */
+.scrim { position: absolute; inset: 0; background: var(--scrim); z-index: 10; }
+.sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 11;
+  background: var(--surface); border-radius: 20px 20px 0 0;
+  padding: var(--gutter) var(--gutter) calc(var(--row) + 34px); /* 34 = 아이폰 아래 안전 영역 */
+}
+
+/* 켜고 끄는 줄 AppSwitchTile: 줄 어디를 눌러도 바뀜, 스위치는 0.8배(52×32 → 42×26), 잉크 한 계열 (DESIGN 2장 "스위치는 잉크") */
+.switch-tile { display: flex; align-items: center; gap: var(--label); width: 100%; min-height: 48px; padding: var(--related) 0; text-align: left; }
+.switch-tile .text { flex: 1; display: flex; flex-direction: column; gap: var(--tight); }
+.switch { width: 42px; height: 26px; border-radius: 999px; border: var(--rule) solid var(--text-secondary); background: var(--surface-muted); position: relative; flex: none; }
+.switch::after { content: ""; position: absolute; top: 4px; left: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-secondary); }
+.switch-tile[aria-checked="true"] .switch { background: var(--ink); border-color: var(--ink); }
+.switch-tile[aria-checked="true"] .switch::after { left: 20px; background: var(--background); }

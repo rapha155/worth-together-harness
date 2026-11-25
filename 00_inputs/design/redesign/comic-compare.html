@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>만화 요소 비교 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ── 페이지 ─────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans KR",system-ui,sans-serif;background:#E9E7E1;color:#242424;padding:24px 20px 80px}
+h1{font-size:22px;font-weight:900;margin-bottom:6px}
+.lead{font-size:14px;color:#555;margin-bottom:18px;line-height:1.6}
+.controls{position:sticky;top:0;z-index:10;background:#E9E7E1;padding:12px 0;display:flex;flex-wrap:wrap;gap:16px 28px;border-bottom:2px solid #242424;margin-bottom:28px}
+.ctl{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.ctl button{font:inherit;font-weight:500;border:1.5px solid #242424;background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.ctl button.on{background:#242424;color:#fff}
+.screen{margin-bottom:56px}
+.screen>h2{font-size:18px;font-weight:900;margin-bottom:14px}
+.pair{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:10px}
+.col>b{font-size:13px}
+.notes{max-width:340px;font-size:13px;line-height:1.7;color:#333}
+.notes li{margin-left:16px;margin-bottom:4px}
+
+/* ── 폰 공통 ───────────────────────────── */
+.new{letter-spacing:-.01em;word-break:keep-all}
+.new .caption,.new .date,.new .m,.new .meta{font-weight:500}
+.phone{width:360px;height:760px;border-radius:28px;overflow:hidden;position:relative;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--text);border:6px solid #111;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.body{flex:1;overflow:auto;padding:16px 20px 40px}
+.body::-webkit-scrollbar{width:0}
+
+/* 지금(v3) 토큰 */
+.cur{--bg:#F4F4F3;--text:#1E1E1E;--sub:#5C5C5C;--line:#DADAD7;--lineStrong:#DADAD7;--soft:#EDEDEB;--btn:#2B2B2B;--onBtn:#fff}
+.cur.dark{--bg:#121212;--text:#F5F5F4;--sub:#B8B8B6;--line:#3A3A3A;--lineStrong:#3A3A3A;--soft:#2A2A2A;--btn:#F5F5F4;--onBtn:#121212}
+/* 제안 토큰 */
+.new{--bg:#FAF7ED;--text:#242424;--sub:#4A463F;--line:#E4DFD0;--lineStrong:#242424;--soft:#F1ECDD;--ink:#242424;
+  --yellow:#FFDA55;--purple:#C6B5FF;--onYellow:#242424;--btn:#FFDA55;--onBtn:#242424;--shadow:#242424}
+.new.dark{--bg:#1C1B18;--text:#F3EEDF;--sub:#D3CDBC;--line:#3A382F;--lineStrong:#F3EEDF;--soft:#2A2823;--ink:#F3EEDF;--shadow:#F3EEDF}
+.new.btnBlack{--btn:#242424;--onBtn:#fff}
+.new.dark.btnBlack{--btn:#F3EEDF;--onBtn:#1C1B18}
+
+/* ── 글자 ─────────────────────────────── */
+.date{font-size:13px;color:var(--sub)}
+.title{font-size:20px;font-weight:700;line-height:28px}
+.new .title{font-weight:800;letter-spacing:-.03em}
+.new.bigTitle .title.head{font-size:28px;line-height:36px}
+.caption{font-size:13px;color:var(--sub)}
+.label{font-size:13px;font-weight:700;color:var(--sub)}
+.new .label{color:var(--text);letter-spacing:.02em;font-weight:700}
+.new .label .no{color:var(--sub);display:inline-block;margin-right:8px;font-variant-numeric:tabular-nums;letter-spacing:0}
+.hl{padding:0 2px}
+.new .hl{background:linear-gradient(transparent 60%,var(--yellow) 60%,var(--yellow) 90%,transparent 90%)}
+.new.dark .hl{color:var(--text);background:linear-gradient(transparent 58%,#8F7A22 60%,#8F7A22 90%,transparent 90%)}
+
+/* ── 선 ──────────────────────────────── */
+.sec{border-top:1px solid var(--lineStrong);margin-top:40px}
+.new .sec{border-top-width:1.5px}
+.rows .row+.row{border-top:1px solid var(--line)}
+.rows{border-bottom:1px solid var(--line)}
+.labelRow{display:flex;justify-content:space-between;align-items:center;padding:0 0 12px}
+.sec>.labelRow{padding-top:16px}
+.new .sec>.labelRow{padding-top:20px;padding-bottom:4px}
+
+/* ── 줄 ──────────────────────────────── */
+.row{display:flex;align-items:center;gap:14px;padding:16px 0;min-height:64px}
+.row .ill{width:36px;height:36px;flex:none}
+.row .txt{flex:1;min-width:0}
+.row .t{font-size:16px;font-weight:700}
+.row .t.n{font-weight:400}
+.row .m{font-size:13px;color:var(--sub);margin-top:2px}
+.new .row .m{margin-top:4px}
+.new .row .meta{margin-right:4px}
+.new .row .t{letter-spacing:-.02em}
+.chev{width:18px;height:18px;flex:none;color:var(--sub)}
+.meta{font-size:13px;color:var(--sub)}
+
+/* ── 버튼 ─────────────────────────────── */
+.btn{font:inherit;font-size:15px;font-weight:700;border-radius:999px;padding:9px 18px;border:0;background:var(--btn);color:var(--onBtn);cursor:pointer;flex:none;transition:transform .12s,box-shadow .12s}
+.btn.sub{background:var(--soft);color:var(--text)}
+.new .btn{border:1.5px solid var(--ink);box-shadow:2px 2px 0 var(--shadow)}
+.new .btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--shadow)}
+.new .btn.sub{background:transparent;box-shadow:none;border:1px solid var(--sub)}
+.link{font-size:13px;font-weight:700;color:var(--text)}
+.new .link{box-shadow:inset 0 -5px 0 var(--yellow)}
+
+/* ── 오늘 머리 ─────────────────────────── */
+.todayHead{display:flex;align-items:flex-end;gap:8px}
+.todayHead .left{flex:1}
+.mascotWrap{display:flex;flex-direction:column;align-items:flex-end;gap:6px;width:150px}
+.mascotWrap img{width:72px}
+.bubble{position:relative;font-size:13px;font-weight:700;line-height:1.45;background:var(--soft);border-radius:14px;padding:8px 12px;color:var(--text)}
+.cur .bubble{background:#fff}
+.cur.dark .bubble{background:#1C1C1C}
+.bubble::after{content:"";position:absolute;right:26px;bottom:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fff}
+.cur.dark .bubble::after{border-top-color:#1C1C1C}
+.new .bubble{letter-spacing:-.02em;font-weight:500;background:var(--bg);border:1.25px solid var(--ink);border-radius:16px}
+.new .bubble::after{right:24px;bottom:-11px;width:14px;height:14px;border:0;background:var(--bg);border-right:1.25px solid var(--ink);border-bottom:1.25px solid var(--ink);transform:rotate(45deg) skew(8deg,8deg)}
+.seg{display:flex;gap:6px;margin-top:14px}
+.seg i{flex:1;height:8px;border-radius:99px;background:var(--soft)}
+.seg i.done{background:var(--text)}
+.new .seg{margin-top:16px}
+.new .date{margin-bottom:4px}
+.new .seg i{height:8px;border:1.25px solid var(--ink);background:transparent}
+.new .seg i.done{background:var(--yellow)}
+
+/* ── 체크 ─────────────────────────────── */
+.check{width:22px;height:22px;flex:none;color:var(--text)}
+.new .check{border:1.5px solid var(--ink);border-radius:5px;background:var(--ink);color:var(--bg);padding:1px}
+.foldRow{display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-size:16px;font-weight:700;color:var(--sub)}
+.new .foldRow{color:var(--text)}
+
+/* ── 미션 ─────────────────────────────── */
+.notice{margin-top:16px}
+.notice p{font-size:16px;line-height:1.55;margin-top:4px}
+.new .notice{border-left:2px solid var(--purple);padding:0 0 0 12px;margin-top:24px}
+.new .notice p{margin-top:4px;font-size:13px;line-height:1.6}
+.dot{width:8px;height:8px;border-radius:99px;background:var(--text);flex:none}
+.new .dot{background:var(--purple);border:1px solid var(--ink);width:10px;height:10px}
+
+/* ── 탭바 ─────────────────────────────── */
+.tabs{display:flex;border-top:1px solid var(--line);background:var(--bg);padding:8px 4px 14px}
+.new .tabs{border-top:1px solid var(--line)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;color:var(--sub);position:relative}
+.tab svg{width:24px;height:24px}
+.tab.on{color:var(--text);font-weight:700}
+.tab .badge{position:absolute;top:0;left:calc(50% + 6px);width:7px;height:7px;border-radius:9px;background:var(--text)}
+.new .tab .badge{background:var(--purple);border:1px solid var(--ink);width:9px;height:9px}
+
+.profile{display:flex;align-items:center;gap:14px;padding:16px 0}
+.profile .av{width:40px;height:40px;flex:none}
+.new .profile .av{border:1.25px solid var(--ink);border-radius:99px;background:var(--yellow);padding:6px;color:#242424}
+</style>
+</head>
+<body>
+<h1>같이의가치 × comic-ui-kit 비교 시안</h1>
+<p class="lead">왼쪽은 지금 앱(v3), 오른쪽은 제안입니다. 카드 없이 선으로만 나누는 구성은 그대로 두고, 바탕·선 두 단계·노랑/보라 포인트·만화 부품 다섯 개만 바꿨습니다.<br>위의 버튼으로 결정할 항목을 바꿔 보세요. 폰 안은 스크롤됩니다.</p>
+
+<div class="controls">
+  <div class="ctl">주요 버튼 <button data-k="btn" data-v="yellow" class="on">노랑 + 검정 섀도 2px</button><button data-k="btn" data-v="black">검정 + 검정 섀도 2px</button></div>
+  <div class="ctl">머리 제목 <button data-k="title" data-v="20" class="on">20 · 굵기 900</button><button data-k="title" data-v="28">28 · 굵기 900</button></div>
+  <div class="ctl">모드 <button data-k="mode" data-v="light" class="on">라이트</button><button data-k="mode" data-v="dark">다크</button></div>
+</div>
+
+<div id="app"></div>
+
+<script>
+const A='../../../assets/';
+const ic={
+  chev:'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+  down:'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>',
+  check:'<svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  flower:'<svg class="av" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="6.5" r="3"/><circle cx="12" cy="17.5" r="3"/><circle cx="6.5" cy="12" r="3"/><circle cx="17.5" cy="12" r="3"/></svg>',
+  tab:{
+    today:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',
+    flag:'<path d="M5 21V4c5-3 9 3 14 0v10c-5 3-9-3-14 0"/>',
+    chat:'<path d="M12 4a8 8 0 0 0-7 12l-1 4 4-1a8 8 0 1 0 4-15z"/>',
+    rec:'<path d="M4 20h16M7 20v-6h3v6M11 20V9h3v11M15 20V5h3v15"/>',
+    me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'
+  }
+};
+const ill=(n,dark)=>`<img class="ill" src="${A}illust/${n}${dark?'_dark':''}.svg" alt="">`;
+function tabs(on){
+  const t=[['today','오늘'],['flag','미션'],['chat','채팅'],['rec','기록'],['me','마이']];
+  return `<nav class="tabs">${t.map(([k,l])=>`<div class="tab ${k===on?'on':''}">${k==='chat'?'<i class="badge"></i>':''}<svg viewBox="0 0 24 24" fill="${k===on?'currentColor':'none'}" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">${ic.tab[k]}</svg><span>${l}</span></div>`).join('')}</nav>`;
+}
+function row(o,d){
+  return `<div class="row">${o.ill?ill(o.ill,d):''}<div class="txt"><div class="t ${o.n?'n':''}">${o.t}</div>${o.m?`<div class="m">${o.m}</div>`:''}</div>${o.r||''}</div>`;
+}
+const lab=(no,txt,isNew)=>`<span class="label">${isNew?`<span class="no">${no}</span>`:''}${txt}</span>`;
+
+const screens={
+  today:{
+    name:'오늘',
+    notes:['바탕을 아이보리로, 글자·선을 잉크 하나로','말풍선에 잉크 테두리와 꼬리 (만화 말풍선)','남은 수 <b>3</b>에 노랑 형광펜','칸 막대: 1.5px 잉크 테두리 + 채운 칸 노랑','[완료]만 노랑 + 2px 검정 섀도(처음 3px에서 줄임), [기록]은 회색 테두리만 (누르면 섀도가 사라지며 내려앉음)','목록 위는 굵은 선, 줄 사이는 옅은 선','완료한 줄: 잉크 네모 체크','회색 글씨는 더 진한 색(#4A463F) + 굵기 500, 자간 -0.01em, 어절 단위 줄바꿈'],
+    html:(n,d)=>`
+      <div class="todayHead">
+        <div class="left">
+          <div class="date">11월 25일 (수)</div>
+          <div class="title head"><span class="hl">3</span>개 남았어요</div>
+        </div>
+        <div class="mascotWrap"><div class="bubble">다음은 로마서<br>함께 읽기</div><img src="${A}character/mascot_heart.png" alt=""></div>
+      </div>
+      <div class="seg"><i class="done"></i><i></i><i></i><i></i></div>
+      <div class="caption" style="margin-top:8px">완료 1 · 남음 3</div>
+      <div class="sec">
+        <div class="rows" style="border-bottom:0">
+          ${row({ill:'goal_bible',t:'로마서 함께 읽기',m:'3장',r:'<button class="btn">완료</button>'},d)}
+          ${row({ill:'goal_walk',t:'매일 30분 걷기',m:'30분',r:'<button class="btn sub">기록</button>'},d)}
+          ${row({ill:'goal_book',t:'한 달 한 권',m:'12 / 20쪽',r:'<button class="btn sub">기록</button>'},d)}
+        </div>
+      </div>
+      <div class="sec">
+        <div class="foldRow">완료 1 ${ic.down}</div>
+        <div class="rows">${row({ill:'goal_thanks',t:'감사 한 줄',m:'1회 · 오전 7:12',r:ic.check},d)}</div>
+      </div>`,
+    tab:'today'
+  },
+  missions:{
+    name:'미션',
+    notes:['공지는 면 없이 왼쪽 보라 띠 하나, 글자는 13','꼭지 제목에 번호(01·02) + 넓은 자간 — 신문 칸 느낌','"새 미션"은 노랑 밑줄 링크','가입 요청 표시는 보라 점(잉크 테두리)','미션 줄 자체는 지금처럼 선만'],
+    html:(n,d)=>`
+      <div class="title head" style="display:flex;align-items:center;gap:6px">가상 새벽 성경모임 ${ic.down}</div>
+      <div class="caption" style="margin-top:4px">매일 아침 한 장씩 함께 읽어요</div>
+      <div class="notice"><span class="label">공지</span><p>이번 주는 로마서를 읽어요. 빠진 날은 주말까지 보충해요.</p></div>
+      <div class="sec">
+        <div class="labelRow">${lab('01','미션',n)}<span class="link">새 미션</span></div>
+        <div class="rows">
+          ${row({t:'감사 한 줄',m:'자유 · 매일 · 4명',r:'<span class="meta">참여 중</span>'+ic.chev})}
+          ${row({t:'로마서 함께 읽기',m:'성경 · 매일 · 4명',r:'<span class="meta">참여 중</span>'+ic.chev})}
+          ${row({t:'매일 30분 걷기',m:'운동 · 매일 · 4명',r:'<span class="meta">참여 중</span>'+ic.chev})}
+          ${row({t:'한 달 한 권',m:'독서 · 월·수·금 · 1명',r:'<span class="meta">참여 중</span>'+ic.chev})}
+        </div>
+      </div>
+      <div class="sec">
+        <div class="labelRow">${lab('02','그룹',n)}</div>
+        <div class="rows">
+          ${row({t:'그룹에 초대하기',n:1,r:ic.chev})}
+          ${row({t:'멤버 4명',n:1,m:'가입 요청 1건을 확인해 주세요',r:'<i class="dot"></i>'+ic.chev})}
+        </div>
+      </div>`,
+    tab:'flag'
+  },
+  my:{
+    name:'마이 (설정)',
+    notes:['설정 화면은 장식을 거의 두지 않음 (kit도 "장식 최소화")','바뀌는 건 바탕·잉크·굵은 구간 선·꼭지 번호뿐','프로필 자리만 노랑 원 + 잉크 테두리 (사용자 캐릭터 원화 전 대체 표시)'],
+    html:(n,d)=>`
+      <div class="title head">마이</div>
+      <div class="sec" style="margin-top:20px">
+        <div class="profile">${ic.flower}<div class="txt" style="flex:1"><div style="font-weight:700">가상사용자</div><div class="m caption">기본 프로필</div></div>${ic.chev}</div>
+        <div class="rows" style="border-top:1px solid var(--line)">
+          ${row({t:'배지·꾸미기',n:1,r:ic.chev})}
+          ${row({t:'알림 설정',n:1,r:ic.chev})}
+          ${row({t:'차단한 사람',n:1,r:ic.chev})}
+          ${row({t:'약관·정책',n:1,r:ic.chev})}
+          ${row({t:'문의하기',n:1,m:'문의 메일 주소',r:ic.chev})}
+        </div>
+      </div>
+      <div class="sec">
+        <div class="labelRow">${lab('01','그룹별 프로필',n)}</div>
+        <div class="rows">
+          ${row({t:'가상 새벽 성경모임',n:1,r:ic.chev})}
+          ${row({t:'가상 운동모임',n:1,r:ic.chev})}
+        </div>
+      </div>
+      <div class="sec">
+        <div class="labelRow">${lab('02','계정',n)}</div>
+        <div class="rows">
+          ${row({t:'휴대폰 번호',n:1,m:'010-****-0001 · 나만 볼 수 있어요'})}
+          ${row({t:'로그아웃',n:1})}
+        </div>
+      </div>`,
+    tab:'me'
+  }
+};
+
+const st={btn:'yellow',title:'20',mode:'light'};
+function render(){
+  const d=st.mode==='dark';
+  document.getElementById('app').innerHTML=Object.values(screens).map(s=>{
+    const phone=(isNew)=>{
+      const cls=[isNew?'new':'cur',d?'dark':'',isNew&&st.btn==='black'?'btnBlack':'',isNew&&st.title==='28'?'bigTitle':''].join(' ');
+      return `<div class="phone ${cls}"><div class="body">${s.html(isNew,d)}</div>${tabs(s.tab)}</div>`;
+    };
+    return `<section class="screen"><h2>${s.name}</h2><div class="pair">
+      <div class="col"><b>지금</b>${phone(false)}</div>
+      <div class="col"><b>제안</b>${phone(true)}</div>
+      <div class="col"><b>바뀐 점</b><ul class="notes">${s.notes.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    </div></section>`;
+  }).join('');
+}
+document.querySelectorAll('.ctl button').forEach(b=>b.onclick=()=>{
+  st[b.dataset.k]=b.dataset.v;
+  b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  render();
+});
+render();
+</script>
+</body>
+</html>

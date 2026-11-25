@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>04 기록 결과</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  .result { height: calc(100% - 144px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  /* 확정 축하: 캐릭터 뒤 주황 원 (DESIGN ResultView confirmed). 06 확인 중에는 없음 */
+  .celebrate { width: 120px; height: 120px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; }
+  .mascot { width: 88px; height: 88px; border-color: var(--ink); }
+  .result h1 { margin-top: var(--header); }
+  .together { margin-top: var(--related); }
+  /* 글자 버튼 둘을 나란히: [기록 고치기] [기록 되돌리기] (브리프 04 줄) */
+  .fix { display: flex; gap: var(--row); }
+</style>
+</head>
+<body>
+<main class="screen">
+  <div class="result">
+    <div class="celebrate"><div class="mascot" data-illust="mascot-cheer" role="img" aria-label="만세하는 캐릭터"></div></div>
+    <h1 class="t-title">오늘 20쪽 읽었어요</h1>
+    <p class="t-body together">오늘 6명 중 4명이 함께했어요</p>
+    <div class="fix">
+      <!-- 하루 20쪽 읽기는 [완료] 한 번짜리 기록이라 고칠 숫자 입력이 없음: 고치기 = 되돌린 뒤 다시 기록. 05(걷기 입력) 대신 07 로 -->
+      <a href="07-record-undo.html" class="link strong">기록 고치기</a>
+      <a href="07-record-undo.html" class="link strong">기록 되돌리기</a>
+    </div>
+  </div>
+</main>
+<div class="bottom-cta"><a href="#" class="t-cap audience" aria-label="가상 대학동기 독서모임 6명에게 보여요, 공개 범위 바꾸기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="9" r="3.5"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3 19c.8-3 3-4.5 6-4.5s5.2 1.5 6 4.5M15 15c2.8-.4 5 1 5.5 4"/></svg>가상 대학동기 독서모임 6명에게 보여요</a><a href="01-today.html" class="btn btn-primary btn-block">오늘 할 일로 돌아가기</a></div>
+<nav class="tabbar" aria-label="하단 탭">
+  <a href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9h16M8 3v4M16 3v4"/></svg>오늘</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4c5-3 9 3 14 0v10c-5 3-9-3-14 0"/></svg>미션</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l1.5-4A8 8 0 1 1 9 18.5z"/></svg>채팅<span class="unread" aria-label="읽지 않은 소식"></span></a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20v-6h4v6M10 20V10h4v10M14 20V5h4v15"/></svg>기록</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>마이</a>
+</nav>
+</body>
+</html>

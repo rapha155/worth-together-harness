@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>07b 오늘 탭 · 기록 되돌린 뒤</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  .head { display: flex; align-items: flex-end; justify-content: space-between; }
+  .head .text { display: flex; flex-direction: column; gap: var(--tight); }
+  .mascot-wrap { display: flex; align-items: center; gap: var(--label); } /* 루프 18: 말풍선을 캐릭터 왼쪽에, 머리 줄 높이 안으로 */
+  .progress { margin-top: var(--row); }
+  .tasks { margin-top: var(--header); }
+  .undo-result { margin-top: var(--tight); } /* 루프 32: 제목 바로 아래 tight 4, 그 아래 진행 막대는 row 16 그대로 */
+  .undo-result { font-weight: 500; } /* 루프 35, 사람 결정: 결과 줄 500 (16·본문색 그대로) */
+</style>
+</head>
+<body>
+<!--
+  07b · 07 [되돌리기] 뒤 열리는 오늘 탭 (루프 31, 리뷰 P-7, qa N-27)
+  - 01-today 와 같은 두 줄 상태(책 읽기 줄이 다시 노랑 [20쪽 기록], 머리 "2개 남았어요"). 캐릭터·말풍선·그림·화면 읽기 규칙은 01 메모와 같아요
+  - 루프 32: 결과 한 줄 "20쪽 기록을 되돌렸어요"(16·600, 본문색, 빨강·축하 없음)를 제목 "2개 남았어요" 바로 아래(tight 4)로 옮겼어요. 제목이 먼저 보여요. 결과 줄 → 진행 막대 row 16
+  - role="status": 화면 읽기가 열리자마자 결과 문장을 한 번 읽어요(앱: Semantics(liveRegion))
+  - 루프 35, 사람 결정: 결과 줄 500
+  - 결과 줄은 화면을 떠나거나 다른 기록을 하면 사라져요
+  - 감사 한 줄(08 → 05c → 07)을 되돌린 결과 문장은 07 메모에 있어요
+-->
+<main class="screen">
+  <header class="head">
+    <div class="text">
+      <p class="t-cap">11월 25일 (수)</p>
+      <h1 class="t-title"><span class="highlight">2</span>개 남았어요</h1>
+    </div>
+    <div class="mascot-wrap">
+      <p class="bubble bubble-side">먼저 함께 책 읽기</p>
+      <img class="mascot-48" data-illust="mascot-wave" src="img/character/spider_wave.png" alt="">
+    </div>
+  </header>
+  <p class="t-row undo-result" role="status">20쪽 기록을 되돌렸어요</p>
+
+  <div class="progress">
+    <div class="segments" aria-hidden="true"><i></i><i></i></div>
+  </div>
+
+  <ul class="tasks row-group" style="list-style:none">
+    <li class="task-row">
+      <picture><source srcset="img/illust/goal_book_dark.svg" media="(prefers-color-scheme: dark)"><img class="illust-36" data-illust="book" src="img/illust/goal_book.svg" alt=""></picture>
+      <div class="text" aria-hidden="true"><p class="t-row">함께 책 읽기</p><p class="t-cap">20쪽</p></div>
+      <a href="05-record-input.html" class="btn btn-primary" aria-label="함께 책 읽기 20쪽 기록">20쪽 기록</a>
+    </li>
+    <li class="task-row">
+      <picture><source srcset="img/illust/goal_walk_dark.svg" media="(prefers-color-scheme: dark)"><img class="illust-36" data-illust="walk" src="img/illust/goal_walk.svg" alt=""></picture>
+      <div class="text" aria-hidden="true"><p class="t-row">함께 걷기</p><p class="t-cap">30분</p></div>
+      <!-- 걷기 입력 시안이 아직 없어 책 읽기 입력(05)으로 임시 연결 -->
+      <a href="05-record-input.html" class="btn btn-record" aria-label="함께 걷기 30분 기록">30분 기록</a>
+    </li>
+  </ul>
+</main>
+<nav class="tabbar" aria-label="하단 탭">
+  <a href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9h16M8 3v4M16 3v4"/></svg>오늘</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4c5-3 9 3 14 0v10c-5 3-9-3-14 0"/></svg>미션</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l1.5-4A8 8 0 1 1 9 18.5z"/></svg>채팅<span class="unread" aria-label="읽지 않은 소식"></span></a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20v-6h4v6M10 20V10h4v10M14 20V5h4v15"/></svg>기록</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>마이</a>
+</nav>
+</body>
+</html>

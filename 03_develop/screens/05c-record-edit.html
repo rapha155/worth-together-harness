@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>05c 기록 고치기 · 책 읽기</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  /* [기록 되돌리기]: 주 버튼 아래 section 40, 가운데, 13·본문색·600, 터치 48 (_base .link.strong) */
+  .bottom-cta .undo { display: flex; justify-content: center; margin-top: var(--section); }
+  .bottom-cta .audience { justify-content: flex-start; }
+  .body { margin-top: var(--header); display: flex; flex-direction: column; gap: var(--row); }
+  .pages { display: flex; align-items: flex-end; gap: var(--related); }
+  .pages .sep { min-height: 48px; display: flex; align-items: center; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<!--
+  05c · 05 의 고치기 모드 (루프 32, qa N-31·N-32, 리뷰 P-6·발견 1·2, DESIGN TaskRow "되돌리기는 고치기 화면 안에서")
+  - 들어오는 길: 01b·08 끝난 줄 [고치기](네 줄 모두), 04·04b·04c [고치기], 01b 목표 미달 줄 [기록](앞서 적은 값 1~10 이 채워진 채), 07 뒤로·[취소]
+  - 앞서 적은 값(데미안 1~20쪽)이 채워진 채 열려요
+  - 루프 33 (qa N-41, 리뷰 발견 1 가): 이 시안은 끝 쪽을 20 → 25 로 고친 뒤 모습이에요. 주 버튼 [25쪽 기록](읽은 쪽 = 끝 − 시작 + 1 = 25)
+    열자마자는 값이 1~20 이고 주 버튼이 막혀 있어요(연한 면, aria-disabled, 앱 canSave 와 같음). 값을 하나라도 바꾸면 노랑으로 눌려요
+  - 끝 쪽을 고쳐 저장하면 쪽수를 바꿔요(더하지 않음, 앱 record_form.dart 와 같음). 주 버튼 뒤 갈림은 05 메모와 같아요(06·04·04b·14)
+  - 주 버튼 아래 section 40 떨어져 글자 버튼 [기록 되돌리기] → 07-record-undo.html (주 버튼을 누르다 미끄러져 닿지 않게, 리뷰 발견 1)
+  - 루프 33 (qa N-38, 리뷰 발견 3): 닫기·뒤로 = 들어온 곳(01b·08·04·04b·04c, 루프 38 QA37 P3). 07 에서 돌아왔으면 처음 들어온 곳
+    저장 없이 닫으면(값을 바꿨어도) 기록은 그대로이고 들어온 화면이 그대로 보여요. 시안 링크는 대표로 01b
+  - 루프 33 (qa N-40, 리뷰 발견 2): 고칠 숫자가 없는 미션(감사 한 줄)의 고치기 화면. 새 파일 없이 여기 적어요
+    · 닫기 X 는 같은 자리, 캡션 "감사 한 줄 · 목표 1회"(05c "함께 책 읽기 · 목표 20쪽"과 같은 꼴, 08 줄 "1회"), 제목 "감사 한 줄 기록을 고쳐요"(20·600)
+    · 루프 34, 사람 결정: 한 줄 글(log "33-결정", qa-loop33 N-43, 앱 record_form.dart 한 줄 글칸과 같음)
+    · 제목 아래 한 줄 글칸. 이름표 "오늘의 한 줄", 앞서 쓴 글 "동생이 밥을 사 줬어요"가 채워진 채 열려요
+      (비우면 안내 문구 "예: 감사한 일 하나"). 200자까지, 끝에 가까워지면 글자 수 표시(앱 nearLimitCounter). 1~3줄로 늘어나요
+    · 노랑 주 버튼 [고쳐 저장] 하나. 글을 안 바꾸면 막혀 있어요(연한 면, aria-disabled, 앱 canSave 와 같음)
+    · "이 기록은 나만 봐요" 줄
+    · 주 버튼에서 section 40 아래 글자 버튼 [기록 되돌리기](13·600, 터치 48) → 07 "감사 한 줄 기록을 되돌릴까요?"(07 메모)
+  - 루프 38 (handoff 7번 Q13, log Q-결정2): 값을 바꾼 채 [기록 되돌리기] → 07 은 저장돼 있던 기록(예: 20쪽)을 지워요
+    05c 에서 바꾸던 값(25)은 저장하지 않아요. 07 [취소]·뒤로로 05c 에 돌아오면 바꾸던 값(25)은 그대로 남아 있어요
+  - 루프 38 (Q18), 루프 39 QA38 P3: 카드가 올라간 기록이면(들어온 곳과 상관없이) 고쳐 저장한 뒤 결과 셋째 줄은 "이미 올라간 ‘완료했어요’는 그대로 있어요"(04c 메모)
+  - 입력 경계 문구는 05 메모와 같아요
+-->
+<main class="screen full">
+  <nav class="appbar">
+    <a href="01b-today-after-record.html" class="icon-btn" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+  </nav>
+
+  <header class="q-head">
+    <p class="t-cap-m">함께 책 읽기 · 목표 20쪽</p>
+    <h1 class="t-title">읽은 쪽을 고쳐요</h1>
+  </header>
+  <div class="body">
+    <div class="field">
+      <label for="book" class="t-cap-m">책 이름</label>
+      <input id="book" type="text" value="데미안">
+    </div>
+    <div class="pages">
+      <div class="field">
+        <label for="from" class="t-cap-m">시작 쪽</label>
+        <input id="from" type="text" inputmode="numeric" value="1">
+      </div>
+      <span class="sep t-body" aria-hidden="true">~</span>
+      <div class="field">
+        <label for="to" class="t-cap-m">끝 쪽</label>
+        <input id="to" type="text" inputmode="numeric" value="25">
+      </div>
+    </div>
+  </div>
+</main>
+<div class="bottom-cta no-tabbar"><p class="t-cap audience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>이 기록은 나만 봐요</p><a href="06-record-pending.html" class="btn btn-primary btn-block">25쪽 기록</a><p class="undo"><a href="07-record-undo.html" class="link strong">기록 되돌리기</a></p></div>
+</body>
+</html>

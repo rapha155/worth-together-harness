@@ -1,0 +1,318 @@
+{
+  "project": "공동미션",
+  "version": "1.1",
+  "date": "2026-11-23",
+  "file_count": 62,
+  "documents": [
+    {
+      "path": "00_PROJECT/DECISION_LOG.md",
+      "bytes": 13544,
+      "sha256": "2b6e6199958ebc6ffc4bdb9d2b0215fd0d58eab3936439d851636d3b325f7afd"
+    },
+    {
+      "path": "00_PROJECT/GLOSSARY.md",
+      "bytes": 8785,
+      "sha256": "d0627e327ff607b1451155186fef2322cb2c02ecd3a287263891c8ba1287db88"
+    },
+    {
+      "path": "00_PROJECT/PRODUCT_REQUIREMENTS.md",
+      "bytes": 8657,
+      "sha256": "5d9903b00b5be3917f2fffbc8f3efff89fc7f83270c6277daae8c4b56965bce5"
+    },
+    {
+      "path": "00_PROJECT/PRODUCT_VISION.md",
+      "bytes": 8527,
+      "sha256": "cad3f3b1e772f8a963d8f985d67f57cf3eab2a1e8535ad902001306cf1a68421"
+    },
+    {
+      "path": "00_PROJECT/README.md",
+      "bytes": 16551,
+      "sha256": "549a240dd466aa8c08866ab4d715a8d692e1eb7cf4a5e2e594802b605c0ea2bd"
+    },
+    {
+      "path": "01_DESIGN_SYSTEM/ACCESSIBILITY.md",
+      "bytes": 8387,
+      "sha256": "b89ca39d7259d31d4dc1ae09bf74126787448f9e922d30470bcb0793a6cc82b3"
+    },
+    {
+      "path": "01_DESIGN_SYSTEM/COLOR_THEMES.md",
+      "bytes": 8825,
+      "sha256": "d47c29d799fcb1eba11c189682fb0da9b9017183c47c2ff79a5629aa94b896a6"
+    },
+    {
+      "path": "01_DESIGN_SYSTEM/ICONOGRAPHY.md",
+      "bytes": 8351,
+      "sha256": "12428b566a6b260fb5f2ed9662ef963c440cb8ddaafa5006faf699848cf641bf"
+    },
+    {
+      "path": "01_DESIGN_SYSTEM/MOTION_FEEDBACK.md",
+      "bytes": 8476,
+      "sha256": "c7b1ad9f261fd4eddd16a91c695b7c9a3e94c46895152e9db2d9285fa0907475"
+    },
+    {
+      "path": "01_DESIGN_SYSTEM/TYPOGRAPHY_SPACING.md",
+      "bytes": 8681,
+      "sha256": "6c2d6460d9b5ce46f2b2367993bbea1b60fa4b361c62066d0e5e6d6fb800a46a"
+    },
+    {
+      "path": "01_DESIGN_SYSTEM/UI_COMPONENTS.md",
+      "bytes": 8754,
+      "sha256": "ad12be4095c0e06329bfbee1346533d74dc50d01b31877f35407aa475546f17f"
+    },
+    {
+      "path": "02_APP_UX/CHAT_TAB.md",
+      "bytes": 8644,
+      "sha256": "ee362f113bdf4263c4cca2712484c312747d1496547cfff2321e4760026b3ad6"
+    },
+    {
+      "path": "02_APP_UX/GLOBAL_UI_STATES.md",
+      "bytes": 8608,
+      "sha256": "fdf447096594dbf46671371c8d7bcdcd39c9ebf43747ff0509a2f81dfba370bc"
+    },
+    {
+      "path": "02_APP_UX/HOME_SCREEN.md",
+      "bytes": 8712,
+      "sha256": "584cb84af289988f9491d23c02c7290c05cb561a8192bffd7b94e6df0c626599"
+    },
+    {
+      "path": "02_APP_UX/INFORMATION_ARCHITECTURE.md",
+      "bytes": 8519,
+      "sha256": "1c779026d981cc72bfe90040cf85235e0da5d5d0abcd85d58a248e45c9ba4f44"
+    },
+    {
+      "path": "02_APP_UX/MISSION_TAB.md",
+      "bytes": 8333,
+      "sha256": "1b44d523f2b82e8db9fd95b85d85ccc2a444a3c3265925cb571ac957ca53e31b"
+    },
+    {
+      "path": "02_APP_UX/MY_PAGE.md",
+      "bytes": 8459,
+      "sha256": "a38c12165e2529f33e95cdc247ea1add2e3c000f8284ee70fa7ab42a02548c40"
+    },
+    {
+      "path": "02_APP_UX/RECORD_TAB.md",
+      "bytes": 8347,
+      "sha256": "4cd6c5ef242bc3e80dae7494b847e13097f2990f2badef2c699cbecfeb69a244"
+    },
+    {
+      "path": "03_CHARACTER_PROFILE/AVATAR_CUSTOMIZATION.md",
+      "bytes": 8434,
+      "sha256": "b883cb4986fb9a079efa51a83bcfcbf2d8474c65d5c2dde2deccfcf039f52b5b"
+    },
+    {
+      "path": "03_CHARACTER_PROFILE/CHARACTER_ASSET_GUIDE.md",
+      "bytes": 8994,
+      "sha256": "6eca67ce52659b8d144781c07088fb6f6a92ddb90019edf1489079687bc54d9b"
+    },
+    {
+      "path": "03_CHARACTER_PROFILE/CHARACTER_REWARDS.md",
+      "bytes": 8762,
+      "sha256": "442973529148765a15fbc376f1e31eb2b391c5322f5f78fdb1f7e421cc0ae3c7"
+    },
+    {
+      "path": "03_CHARACTER_PROFILE/CHARACTER_SPEC.md",
+      "bytes": 8625,
+      "sha256": "a62f1c019095bf8ab3f09c3a878c3fa43affd9f8f795a4dc77c90da06639b726"
+    },
+    {
+      "path": "03_CHARACTER_PROFILE/GROUP_PERSONA_NICKNAME.md",
+      "bytes": 9743,
+      "sha256": "894d6651e97c439b9037678d0b4b39850a4864de9432b39be02bbd0ff92c8215"
+    },
+    {
+      "path": "04_AUTH_ACCOUNT/ACCOUNT_RECOVERY.md",
+      "bytes": 9638,
+      "sha256": "827cc59f6cb69c457b4cad094565599e9f42adc40e59dd26f67d4df7bf760a96"
+    },
+    {
+      "path": "04_AUTH_ACCOUNT/ACCOUNT_SETTINGS.md",
+      "bytes": 8433,
+      "sha256": "28846c663c45c88df7e7cd630d771c1be3d009482efc1f839d9f29a999185584"
+    },
+    {
+      "path": "04_AUTH_ACCOUNT/PHONE_AUTHENTICATION.md",
+      "bytes": 9649,
+      "sha256": "af539f63196b1232367233f609ae57fc66d606d65922a44fb9f667e1a99a499b"
+    },
+    {
+      "path": "04_AUTH_ACCOUNT/PRIVACY_DELETION.md",
+      "bytes": 8834,
+      "sha256": "28b7f9988980ff27095b4c98dc41c4a41781fc0b34f864a0c991e526b0c20d9f"
+    },
+    {
+      "path": "05_GROUP_MANAGEMENT/GROUP_CREATE_INVITE.md",
+      "bytes": 8903,
+      "sha256": "1f3bbf896d40191cf5f08d8e48f9aff778916c1c7d00ce842c78d6f2321a2f39"
+    },
+    {
+      "path": "05_GROUP_MANAGEMENT/GROUP_MEMBERS_ROLES.md",
+      "bytes": 8660,
+      "sha256": "11ba507cb3ec70ea6c500b3a822441fae017f9f502aafb51cc574bb05306e56f"
+    },
+    {
+      "path": "05_GROUP_MANAGEMENT/GROUP_SETTINGS_LIFECYCLE.md",
+      "bytes": 8738,
+      "sha256": "270c7635ff9c37308cdb7d3ec0f3a28ff932ea87b61db8405f18080321fb36fa"
+    },
+    {
+      "path": "06_MISSION_CORE/COMPLETION_ATTENDANCE.md",
+      "bytes": 9142,
+      "sha256": "a7eac053e90c3df00506dc0ebb1d87933d209f2aa5733e2b589f672e8e8256d5"
+    },
+    {
+      "path": "06_MISSION_CORE/GROUP_ACHIEVEMENT.md",
+      "bytes": 9504,
+      "sha256": "c6f52c0b561e0e97f97a374c3b294ec75107f128f484af49b8f880611743b3e0"
+    },
+    {
+      "path": "06_MISSION_CORE/MISSION_CREATION.md",
+      "bytes": 9047,
+      "sha256": "eaa8c4d52c7b39f9e02c17affc3a0ad06fb2b320be7ce0aab25a685cf467047a"
+    },
+    {
+      "path": "06_MISSION_CORE/PERSONAL_GOALS.md",
+      "bytes": 8817,
+      "sha256": "0aa098d1663e32501bc5894b92da24dd5ff5df5c3320585079c625e359f6f6f5"
+    },
+    {
+      "path": "06_MISSION_CORE/RECORD_CORRECTION.md",
+      "bytes": 9280,
+      "sha256": "02b6831fe619c47f48e61ae6e0eeba7fa8d907f8579f58268f00fc264352d994"
+    },
+    {
+      "path": "07_BIBLE_MISSION/BIBLE_CONTENT_LICENSING.md",
+      "bytes": 8893,
+      "sha256": "2d22705f20766ead062943fdf9ac162e85bb335fad07d10fb3ea25351100736b"
+    },
+    {
+      "path": "07_BIBLE_MISSION/BIBLE_PLAN_PROGRESS.md",
+      "bytes": 10054,
+      "sha256": "72df1c08c4308f351c5f7011320312e55279c59c25530cc2b8c86312ac3c0e67"
+    },
+    {
+      "path": "07_BIBLE_MISSION/BIBLE_READING_UX.md",
+      "bytes": 9051,
+      "sha256": "5e252c7b5620a331f0ed01f1de733009c498e50031afac7dd7a3ec734ca07d89"
+    },
+    {
+      "path": "07_BIBLE_MISSION/BIBLE_VERSE_SELECTION.md",
+      "bytes": 8995,
+      "sha256": "167bd3a1afe02ffde95a50d03bd09b2a9f86e48571a9005bc8d57c5ad6d46ce1"
+    },
+    {
+      "path": "08_OTHER_MISSIONS/BOOK_READING_MISSION.md",
+      "bytes": 9013,
+      "sha256": "4def0a3268a96405f942b049c2dee21d2d6c110a42679febb198c4aad867ff65"
+    },
+    {
+      "path": "08_OTHER_MISSIONS/CUSTOM_MISSION.md",
+      "bytes": 8779,
+      "sha256": "5def86e78c4427933b604205b29b805076333411c9026cf7dd974c8031d75de8"
+    },
+    {
+      "path": "08_OTHER_MISSIONS/EXERCISE_MISSION.md",
+      "bytes": 8912,
+      "sha256": "bd899b779bf871e07b18c62c58270a2878c38934cb69d67543076c101ad438bb"
+    },
+    {
+      "path": "09_CHAT_SOCIAL/CHAT_PRIVACY_MODERATION.md",
+      "bytes": 8591,
+      "sha256": "7ba31bc9671b4550bfdcc7413e5b5627f3b6296e4b25102b72715a0b3fd4bee8"
+    },
+    {
+      "path": "09_CHAT_SOCIAL/FOLLOW_ALONG_CHALLENGE.md",
+      "bytes": 8734,
+      "sha256": "5d9b2dcfc99afa28e4bf9419330fc7125bd6a3cef84b26af15777ea16a0d3e20"
+    },
+    {
+      "path": "09_CHAT_SOCIAL/GROUP_CHAT.md",
+      "bytes": 9177,
+      "sha256": "fc2914062189e057071cca1f57ec8e1db02a4a214a510007108418e541cddeb5"
+    },
+    {
+      "path": "09_CHAT_SOCIAL/MISSION_SHARE_CARDS.md",
+      "bytes": 9669,
+      "sha256": "fec7c4cb83b1bdaa495b3514c8612269fc6acc3448c4943b595eb85991d42966"
+    },
+    {
+      "path": "09_CHAT_SOCIAL/REACTIONS_COMMENTS.md",
+      "bytes": 8597,
+      "sha256": "8f3e06626f3bda063d27931fae756bf79f0a5283f7f99a515e2e33cd0a9d7100"
+    },
+    {
+      "path": "10_ENGAGEMENT/ACHIEVEMENT_BADGES.md",
+      "bytes": 8600,
+      "sha256": "b486305a70355737877a389d59a4ec189346b217130fdd3f7d956282add90e32"
+    },
+    {
+      "path": "10_ENGAGEMENT/NOTIFICATIONS.md",
+      "bytes": 8673,
+      "sha256": "ee698d97bfa799bd7137900705ef0f89433d8b4b9a0465777db79d6e49d861c2"
+    },
+    {
+      "path": "10_ENGAGEMENT/RETURN_ENGAGEMENT.md",
+      "bytes": 8339,
+      "sha256": "eca42f1cbf0ba1871a326624489cfe9343f7a5da3749bfa184fc5a6bc7858d07"
+    },
+    {
+      "path": "11_EVENTS_REPORTS/GROUP_EVENTS.md",
+      "bytes": 8703,
+      "sha256": "7325de4a1f8fa9bfe345714dd7aeaeb0bd2f4ee313890ce46f7f2b4e0300dcf2"
+    },
+    {
+      "path": "11_EVENTS_REPORTS/PERSONAL_GROUP_STATISTICS.md",
+      "bytes": 8672,
+      "sha256": "8819632b96959378a04221cde9daecd2db3cf75851ee410fade71520004c3d84"
+    },
+    {
+      "path": "11_EVENTS_REPORTS/WEEKLY_REPORTS.md",
+      "bytes": 8827,
+      "sha256": "24d4e69bc52bb5a84f89bdcd86ba6333af71a8b8d71a7f418de693dfc08b77c9"
+    },
+    {
+      "path": "12_FIREBASE_BACKEND/CLOUD_FUNCTIONS_EVENTS.md",
+      "bytes": 8898,
+      "sha256": "35275590db94a095420b8b1b059d68c70d0fda4039855aeb1e7ee2baf9493957"
+    },
+    {
+      "path": "12_FIREBASE_BACKEND/FIREBASE_ARCHITECTURE.md",
+      "bytes": 8720,
+      "sha256": "81a41735b3e5b4f5ea2883e52137f86983c5b08acd075567b1fa234e7e538604"
+    },
+    {
+      "path": "12_FIREBASE_BACKEND/FIRESTORE_DATA_MODEL.md",
+      "bytes": 10236,
+      "sha256": "c1addb4001e83a9e42726b4a0d682497e6ce5ce70471965bf92a30f3754b5bce"
+    },
+    {
+      "path": "12_FIREBASE_BACKEND/OFFLINE_SYNC.md",
+      "bytes": 9933,
+      "sha256": "a7859ca14399644429ba34996283ff2d80807e8e9f916819490923a98c9b10f7"
+    },
+    {
+      "path": "12_FIREBASE_BACKEND/SECURITY_RULES.md",
+      "bytes": 9179,
+      "sha256": "05328261ce8c3b289965d395d40125da3a16a9aecac07333eff4c08d35116c9e"
+    },
+    {
+      "path": "12_FIREBASE_BACKEND/STORAGE_MEDIA.md",
+      "bytes": 9176,
+      "sha256": "95b1054cae7b06563845c725ce6e644d6267a66ad4df09a9add1309b5ce0e161"
+    },
+    {
+      "path": "13_DEVELOPMENT_QA/ACCEPTANCE_TESTS.md",
+      "bytes": 10548,
+      "sha256": "388c4e31c226c64e24791857ca9ddf7d5e6332894fbef6fcf7133c829af5cee1"
+    },
+    {
+      "path": "13_DEVELOPMENT_QA/AI_IMPLEMENTATION_PROMPTS.md",
+      "bytes": 9456,
+      "sha256": "337754733233507d9460c584c40d86af3a813ffc247009341cb49c3fa7fa9e5a"
+    },
+    {
+      "path": "13_DEVELOPMENT_QA/DEVELOPMENT_ROADMAP.md",
+      "bytes": 9876,
+      "sha256": "21f8fee60dac3aae8ba7c9ffc91b79fc34789f7f8a92239010ae9d34958b0084"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>02 미션 탭</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  .group-switch { display: inline-flex; align-items: center; gap: var(--tight); min-height: 48px; }
+  .group-switch svg { width: 20px; height: 20px; }
+  .head .t-cap { margin-top: var(--tight); }
+  .notice { margin-top: var(--row); }
+  .list-row .text .t-cap { color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<main class="screen">
+  <header class="head">
+    <button class="group-switch" aria-label="그룹 바꾸기, 지금 가상 대학동기 독서모임">
+      <h1 class="t-title">가상 대학동기 독서모임</h1>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+    </button>
+    <p class="t-cap">매일 아침 조금씩 함께 읽어요</p>
+    <div class="notice">
+      <p class="t-cap-m">공지</p>
+      <p class="t-cap">각자 고른 책을 하루 20쪽씩 읽어요. 빠진 날은 주말까지 보충해요.</p>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="l-missions">
+    <h2 class="group-label" id="l-missions"><span><span class="num">01</span>미션</span><a href="#" class="link strong"><span class="highlight">새 미션 만들기</span></a></h2>
+    <div class="row-group">
+      <a href="#" class="list-row"><span class="text"><span class="t-row">감사 한 줄</span><span class="t-cap">자유 · 매일 · 6명 참여</span></span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a href="03-mission-detail.html" class="list-row"><span class="text"><span class="t-row">하루 20쪽 읽기</span><span class="t-cap">독서 · 매일 · 6명 참여</span></span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a href="#" class="list-row"><span class="text"><span class="t-row">매일 30분 걷기</span><span class="t-cap">운동 · 매일 · 6명 참여</span></span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a href="#" class="list-row"><span class="text"><span class="t-row">한 달 한 권</span><span class="t-cap">독서 · 월·수·금 · 1명 참여</span></span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <section class="section" aria-labelledby="l-group">
+    <h2 class="group-label" id="l-group"><span><span class="num">02</span>그룹</span></h2>
+    <div class="row-group">
+      <a href="#" class="list-row"><span class="text"><span class="t-body">그룹에 초대하기</span></span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a href="#" class="list-row"><span class="text"><span class="t-body">멤버 6명</span><span class="t-cap">가입 요청 1건</span></span><span class="unread" aria-label="새 가입 요청"></span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    </div>
+  </section>
+</main>
+<nav class="tabbar" aria-label="하단 탭">
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9h16M8 3v4M16 3v4"/></svg>오늘</a>
+  <a href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4c5-3 9 3 14 0v10c-5 3-9-3-14 0"/></svg>미션</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l1.5-4A8 8 0 1 1 9 18.5z"/></svg>채팅<span class="unread" aria-label="읽지 않은 소식"></span></a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20v-6h4v6M10 20V10h4v10M14 20V5h4v15"/></svg>기록</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>마이</a>
+</nav>
+</body>
+</html>

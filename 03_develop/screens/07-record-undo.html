@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>07 기록 되돌리기</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+</style>
+</head>
+<body>
+<!--
+  루프 31 (리뷰 P-7, qa N-27·X-19·X-9, DESIGN TaskRow "되돌리기는 고치기 안에서", DESIGN 7장 확인 창 "질문 제목 + 한 줄")
+  - 루프 32: 들어오는 길은 05c(고치기 모드) 아래 [기록 되돌리기] 하나. 감사 한 줄도 08 [고치기] → 05c → [기록 되돌리기] → 07 (리뷰 P-6)
+  - 뒤로·[취소] → 05c
+  - 루프 32 (qa N-36): 제목 위 캡션 "함께 책 읽기 · 오늘 20쪽"을 뺐어요(제목의 "오늘 20쪽"과 겹침, DESIGN 7장 확인 창 "질문 제목 + 한 줄")
+  - 본문 "가상 대학동기 독서모임 6명에게 보인 기록도 사라져요" → "그룹 합계에서도 빠져요"(04·05 "이 기록은 나만 봐요"와 맞춤. 그룹에는 합계로만 보였으므로)
+  - [되돌리기] 뒤 결과: 07b 화면(07b-today-after-undo.html). 오늘 탭 머리 위 결과 한 줄 "20쪽 기록을 되돌렸어요"(16·600, role="status"), 책 읽기 줄이 다시 [20쪽 기록], 머리 "2개 남았어요"
+    감사 한 줄(08 → 05c 에서 옴)이면 제목 "감사 한 줄 기록을 되돌릴까요?"(루프 33 에 이름 + 숫자 꼴로 맞춤), 결과 "감사 한 줄 기록을 되돌렸어요"(루프 34, 제목과 같은 어순) → 08 대신 남은 1개가 보이는 오늘 탭
+  - 루프 33 (qa N-39): 제목에 미션 이름 + 숫자 "함께 책 읽기 20쪽 기록을 되돌릴까요?"(08 에 책 미션이 둘이라 구분). 이름과 "20쪽"은 줄이 갈리지 않게 묶고 두 줄이면 균형
+    쪽수는 05c 에 저장돼 있던 값이에요. 04b(오늘 10쪽)에서 왔으면 "함께 책 읽기 10쪽 기록을 되돌릴까요?", 07b 결과도 "10쪽 기록을 되돌렸어요"
+    한 달 한 권이면 "한 달 한 권 20쪽 기록을 되돌릴까요?", 감사 한 줄이면 "감사 한 줄 기록을 되돌릴까요?"(숫자 없음)
+  - 루프 38 (handoff 7번 Q13): 지우는 것은 05c 에 저장돼 있던 값(제목의 20쪽)이에요. 05c 에서 바꾸던 값(25)은 저장하지 않아요. [취소]로 돌아가면 05c 에 바꾸던 값이 그대로 있어요
+  - 루프 38 (handoff 7번 Q12, 06·14 말 규칙과 같게): [되돌리기]를 누르고 1초가 넘으면 버튼 이름이 "되돌리고 있어요"로 바뀌고 누를 수 없어요(aria-disabled). [취소]도 이때는 누를 수 없어요
+    되돌리지 못하면 07 에 머물며 본문 아래 한 줄 "아직 되돌리지 못했어요"(빨간 글자 없이, role="status"), 주 버튼 이름은 [다시 하기]. 07b 로 가지 않아요
+    1초 안에 끝나면 지금처럼 07b. 새 파일 없이 메모로만(미룬 화면 N-35)
+  - 루프 39 (QA38 P2-1): 카드가 올라간 기록(04c)을 되돌려도 채팅방 '완료했어요' 카드는 그대로예요(D-025). 07 본문에 이 한 줄을 더할지는 앱 반영 때
+-->
+<main class="screen full">
+  <nav class="appbar">
+    <a href="05c-record-edit.html" class="icon-btn" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></a>
+  </nav>
+
+  <header class="q-head">
+    <h1 class="t-title wrap-balance"><span class="nowrap">함께 책 읽기</span> <span class="nowrap">20쪽 기록을</span> 되돌릴까요?</h1>
+    <p class="t-body">그룹 합계에서도 빠져요</p>
+  </header>
+</main>
+<div class="bottom-cta no-tabbar"><div class="pair"><a href="05c-record-edit.html" class="btn btn-muted">취소</a><a href="07b-today-after-undo.html" class="btn btn-primary">되돌리기</a></div></div>
+</body>
+</html>

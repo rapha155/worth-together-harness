@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>개편 와이어프레임</title>
+<style>
+  :root{
+    --page:#ECECEA; --bg:#F4F4F3; --card:#FFFFFF; --ink:#1E1E1E; --sub:#6E6E6E; --faint:#A8A8A8;
+    --line:#E2E2E0; --fill:#EDEDEB; --act:#2B2B2B; --note:#FFF6D6; --prog:#5E5E5E; --noteLine:#E9D48A;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif}
+  header.top{padding:28px 32px 8px;max-width:1500px;margin:0 auto}
+  header.top h1{font-size:22px;margin:0 0 6px}
+  header.top p{margin:0;color:#555;font-size:14px;line-height:1.6}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#555}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:14px;height:14px;border-radius:4px;display:inline-block}
+  section.flow{max-width:1560px;margin:0 auto;padding:24px 32px 8px}
+  section.flow>h2{font-size:17px;margin:0 0 4px}
+  section.flow>p.desc{margin:0 0 18px;color:#555;font-size:13px}
+  .row{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+  .item{width:340px}
+  .cap{font-size:13px;font-weight:700;margin:0 0 8px}
+  .cap small{font-weight:400;color:#777;margin-left:6px}
+
+  /* 휴대폰 */
+  .phone{width:340px;height:720px;background:var(--bg);border-radius:36px;border:8px solid #1b1b1b;position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .status{height:28px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:11px;font-weight:700}
+  .scroll{flex:1;overflow:hidden;padding:0 16px}
+  .tabbar{height:58px;flex:none;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;font-size:10px;color:var(--faint)}
+  .tabbar div{display:flex;flex-direction:column;align-items:center;gap:3px}
+  .tabbar i{width:20px;height:20px;border-radius:6px;border:2px solid var(--faint);display:block}
+  .tabbar .on{color:var(--ink);font-weight:700}.tabbar .on i{background:var(--ink);border-color:var(--ink)}
+  .appbar{height:48px;flex:none;display:flex;align-items:center;padding:0 12px;gap:8px}
+  .back{width:28px;height:28px;display:grid;place-items:center;font-size:20px;color:var(--ink)}
+
+  .card{background:var(--card);border-radius:14px}
+  .muted{color:var(--sub)} .faint{color:var(--faint)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-weight:700;font-size:13px;height:34px;padding:0 16px;white-space:nowrap}
+  .btn.pri{background:var(--act);color:#fff}
+  .btn.sec{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+  .cta{flex:none;padding:10px 16px 16px;background:var(--bg)}
+  .cta .btn{width:100%;height:52px;font-size:15px}
+  .cta .btn+.btn{margin-top:8px}
+  .chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font-size:12px;font-weight:600}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .ph{background:repeating-linear-gradient(45deg,#e4e4e2 0 6px,#ededeb 6px 12px);border-radius:50%;display:grid;place-items:center;font-size:10px;color:#777;font-weight:700;text-align:center}
+  .ico{width:36px;height:36px;border-radius:10px;background:var(--fill);flex:none;display:grid;place-items:center;font-size:10px;color:#777;font-weight:700}
+
+  /* 오늘 */
+  .hero{display:flex;align-items:center;gap:14px;padding:6px 2px 18px}
+  .hero .t1{font-size:12px;color:var(--sub);margin-bottom:2px}
+  .hero .t2{font-size:22px;font-weight:800;line-height:1.3;letter-spacing:-.3px}
+  .ring{width:56px;height:56px;border-radius:50%;flex:none;margin-left:auto;display:grid;place-items:center;font-size:12px;font-weight:800;
+        background:conic-gradient(var(--ink) 0 25%, #bdbdbb 25% 50%, var(--fill) 50% 100%)}
+  .ring b{width:42px;height:42px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+  .secTitle{font-size:13px;font-weight:700;color:var(--sub);margin:4px 2px 8px;display:flex;justify-content:space-between}
+  .task{display:flex;align-items:center;gap:12px;padding:14px 14px}
+  .task+.task{border-top:1px solid var(--line)}
+  .task .tt{font-size:15px;font-weight:700;line-height:1.3}
+  .task .mm{font-size:12px;color:var(--sub);margin-top:2px}
+  .task .end{margin-left:auto;flex:none}
+  .pend{display:inline-flex;gap:4px;align-items:center;font-size:12px;font-weight:700;color:var(--sub);height:28px;padding:0 10px;border-radius:999px;background:repeating-linear-gradient(45deg,#e6e6e4 0 4px,#f1f1ef 4px 8px)}
+  .done{width:28px;height:28px;border-radius:50%;background:var(--prog);color:#fff;display:grid;place-items:center;font-size:14px}
+  .fold{display:flex;justify-content:space-between;padding:14px;font-size:13px;font-weight:700;color:var(--sub)}
+
+  /* 입력 */
+  .q{font-size:22px;font-weight:800;line-height:1.35;letter-spacing:-.3px;margin:6px 2px 4px}
+  .qsub{font-size:13px;color:var(--sub);margin:0 2px 18px}
+  .check{display:flex;align-items:center;gap:12px;padding:14px}
+  .check+.check{border-top:1px solid var(--line)}
+  .box{width:24px;height:24px;border-radius:7px;border:2px solid #c9c9c7;flex:none;display:grid;place-items:center;font-size:13px;color:#fff}
+  .box.on{background:var(--ink);border-color:var(--ink)}
+  .tag{font-size:11px;font-weight:700;color:var(--sub);background:var(--fill);border-radius:6px;padding:2px 6px;margin-left:6px}
+  .more{display:flex;justify-content:space-between;align-items:center;padding:14px;font-size:13px;color:var(--sub);font-weight:600}
+  .big{font-size:40px;font-weight:800;letter-spacing:-1px;margin:4px 2px 2px}
+  .big small{font-size:20px;font-weight:700;margin-left:2px}
+  .goalbar{height:8px;border-radius:9px;background:var(--fill);margin:10px 2px 6px;overflow:hidden}
+  .goalbar i{display:block;height:100%;width:60%;background:var(--prog);border-radius:9px}
+  .chips{display:flex;gap:8px;margin:16px 0 0}
+  .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:auto;padding:0 8px}
+  .pad div{height:50px;display:grid;place-items:center;font-size:22px;font-weight:600}
+
+  /* 결과 */
+  .result{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px}
+  .result .ph{width:120px;height:120px;margin-bottom:22px}
+  .result h3{font-size:22px;font-weight:800;margin:0 0 6px;line-height:1.35}
+  .result p{margin:0;color:var(--sub);font-size:14px;line-height:1.5}
+  .together{width:100%;margin-top:26px;padding:16px;text-align:left}
+  .together .l1{font-size:12px;color:var(--sub);margin-bottom:6px}
+  .together .l2{font-size:15px;font-weight:700;margin-bottom:10px}
+  .bar{height:8px;border-radius:9px;background:var(--fill);overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--prog);border-radius:9px}
+  .clock{width:64px;height:64px;border-radius:50%;border:3px solid var(--faint);margin-bottom:22px;position:relative}
+  .clock:before,.clock:after{content:"";position:absolute;left:29px;top:12px;width:3px;height:20px;background:var(--faint);border-radius:2px}
+  .clock:after{top:29px;left:29px;width:14px;height:3px}
+
+  /* 기록 */
+  .summary{padding:6px 2px 16px}
+  .summary .s1{font-size:22px;font-weight:800;line-height:1.35;letter-spacing:-.3px}
+  .summary .s2{font-size:13px;color:var(--sub);margin-top:4px}
+  .stats{display:flex;gap:8px;margin-bottom:14px}
+  .stats div{flex:1;background:var(--card);border-radius:12px;padding:10px 12px;font-size:11px;color:var(--sub)}
+  .stats b{display:block;font-size:17px;color:var(--ink);margin-top:2px}
+  .cal{padding:12px 10px 8px}
+  .calhead{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;padding:0 4px 8px}
+  .grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+  .grid7 .wd{font-size:10px;color:var(--faint);padding-bottom:4px}
+  .d{height:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;border-radius:10px}
+  .d i{width:6px;height:6px;border-radius:50%;margin-top:3px;background:transparent}
+  .d.l1 i{background:#bdbdbb}.d.l2 i{background:#6f6f6f}.d.l3 i{background:var(--ink)}
+  .d.sel{background:var(--ink);color:#fff}.d.sel i{background:#fff}
+  .d.x{color:#cfcfcd}
+  .daylist .task{padding:12px 14px}
+
+  /* 메모 */
+  .notes{margin-top:12px;background:var(--note);border:1px solid var(--noteLine);border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.6}
+  .notes b{display:block;margin-bottom:4px;font-size:12.5px}
+  .notes ol{margin:0;padding-left:18px}
+  .notes li b{display:inline;font-size:inherit;margin:0}
+  .n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#E0B83A;color:#fff;font-size:10px;font-weight:800;margin-right:4px;vertical-align:1px}
+  .pin{position:absolute;z-index:3;width:20px;height:20px;border-radius:50%;background:#E0B83A;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(224,184,58,.25)}
+
+  /* 오늘 머리 v2 */
+  .hero2{padding:4px 2px 18px;position:relative}
+  .hero2 .t1{font-size:12px;color:var(--sub);margin-bottom:6px}
+  .hero2 .main{display:flex;align-items:flex-end;gap:10px}
+  .hero2 .t2{font-size:24px;font-weight:800;line-height:1.25;letter-spacing:-.4px}
+  .hero2 .sub{font-size:12.5px;color:var(--sub);margin-top:4px}
+  .seg{display:flex;gap:4px;margin-top:12px}
+  .seg i{flex:1;height:8px;border-radius:9px;background:var(--fill)}
+  .seg i.f{background:var(--prog)}
+  .seg i.p{background:repeating-linear-gradient(45deg,#9a9a98 0 3px,#d4d4d2 3px 6px)}
+  .segcap{font-size:11.5px;color:var(--sub);margin-top:6px}
+  .charwrap{margin-left:auto;flex:none;display:flex;flex-direction:column;align-items:flex-end}
+  .bubble{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:6px 10px;font-size:11.5px;font-weight:600;line-height:1.35;margin-bottom:8px;max-width:130px;text-align:left}
+  .bubble:after{content:"";position:absolute;right:26px;bottom:-7px;width:10px;height:10px;background:var(--card);border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);transform:rotate(45deg)}
+  .states{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+  .state{background:var(--bg);border-radius:18px;padding:16px 16px 4px;border:1px solid #dcdcda}
+  .state .lab{font-size:12px;font-weight:700;margin-bottom:10px;color:#444}
+  .state .lab small{font-weight:400;color:#888;margin-left:4px}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px}
+  .cmp .state{padding-bottom:12px}
+  .why{font-size:12.5px;line-height:1.7;background:#fff;border-radius:14px;padding:14px 18px;border:1px solid #ddd}
+  .why table{border-collapse:collapse;width:100%}
+  .why th,.why td{text-align:left;padding:6px 8px;border-top:1px solid #eee;vertical-align:top}
+  .why th{color:#777;font-weight:600}
+  /* 채팅 */
+  .room{display:flex;gap:12px;align-items:center;padding:12px 14px}
+  .room+.room{border-top:1px solid var(--line)}
+  .room .nm{font-size:15px;font-weight:700}
+  .room .pv{font-size:12.5px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+  .room .rt{margin-left:auto;text-align:right;font-size:11px;color:var(--faint);flex:none}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);margin-top:6px}
+  .msgs{display:flex;flex-direction:column;gap:10px;padding-top:6px}
+  .who{font-size:11px;color:var(--sub);display:flex;align-items:center;gap:6px;margin-bottom:4px}
+  .who .ph{width:20px;height:20px;font-size:0}
+  .bub{display:inline-block;background:var(--card);border-radius:4px 16px 16px 16px;padding:8px 12px;font-size:13.5px;max-width:230px;line-height:1.45}
+  .me{align-self:flex-end;text-align:right}
+  .me .bub{background:var(--fill);border-radius:16px 4px 16px 16px;text-align:left}
+  .time{font-size:10px;color:var(--faint);margin:2px 4px 0}
+  .mcard{background:var(--card);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;max-width:270px}
+  .mcard .ico{width:30px;height:30px;font-size:9px}
+  .mcard .a{font-size:13px;font-weight:700;line-height:1.35}
+  .mcard .b{font-size:11.5px;color:var(--sub)}
+  .reacts{display:flex;gap:6px;margin-top:6px;padding-left:2px}
+  .reacts span{font-size:11px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:2px 8px;color:var(--sub)}
+  .inputbar{flex:none;display:flex;gap:8px;align-items:center;padding:8px 12px 14px;background:var(--bg)}
+  .inputbar .f{flex:1;height:40px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font-size:13px;color:var(--faint);display:flex;align-items:center;padding:0 14px}
+  .inputbar .s{width:40px;height:40px;border-radius:50%;background:var(--act);color:#fff;display:grid;place-items:center;font-size:16px}
+  .daysep{align-self:center;font-size:11px;color:var(--faint);margin:4px 0}
+  /* 입력·선택 */
+  .field{background:var(--card);border-radius:14px;padding:14px;font-size:17px;font-weight:700;border:2px solid var(--ink)}
+  .count{font-size:11px;color:var(--faint);text-align:right;margin:6px 4px 0}
+  .steps{font-size:11px;color:var(--sub);font-weight:700;margin:2px 2px 8px}
+  .opt{background:var(--card);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:flex-start;border:2px solid transparent}
+  .opt+.opt{margin-top:8px}
+  .opt.on{border-color:var(--ink)}
+  .radio{width:20px;height:20px;border-radius:50%;border:2px solid #c9c9c7;flex:none;margin-top:1px}
+  .opt.on .radio{border:6px solid var(--ink)}
+  .opt .a{font-size:14px;font-weight:700}.opt .b{font-size:12px;color:var(--sub);margin-top:2px;line-height:1.45}
+  .segbtn{display:flex;background:var(--fill);border-radius:999px;padding:3px}
+  .segbtn span{flex:1;text-align:center;font-size:13px;font-weight:700;padding:8px 0;border-radius:999px;color:var(--sub)}
+  .segbtn span.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .lbl{font-size:13px;font-weight:700;margin:18px 2px 8px}
+  .code{font-size:30px;font-weight:800;letter-spacing:3px;text-align:center;margin:6px 0 4px}
+  .codebox{display:flex;gap:6px;justify-content:center;margin:8px 0}
+  .codebox i{width:36px;height:46px;border-radius:10px;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:20px;font-weight:800}
+  .codebox i.cur{border-color:var(--ink)}
+  footer{max-width:1500px;margin:0 auto;padding:24px 32px 48px;font-size:12px;color:#777}
+</style>
+
+<header class="top">
+  <h1>같이의가치 개편 와이어프레임 (1단계)</h1>
+  <p>모양·색이 아니라 <b>정보 순서와 흐름</b>을 확인하는 흑백 와이어입니다. 실제 색·캐릭터·글꼴은 2단계(디자인 시스템 v3)에서 입힙니다.<br>
+  기준: <code>docs/design/REDESIGN_PLAN.md</code> 원칙 5가지 — 한 화면 한 질문 · 한 카드 한 정보 · 설명은 필요할 때만 · 확정과 임시는 화면으로 · 함께한 결과로 끝낸다.</p>
+  <div class="legend">
+    <span><i class="sw" style="background:#2B2B2B"></i>검정 버튼 = 실제 화면에서도 지금 검정 그대로 (UX-06)</span><span><i class="sw" style="background:#5E5E5E"></i>진한 회색 막대·체크 = 실제 화면에서 브랜드 초록(진행률·확정)</span><span>바탕·카드·선 색은 이 와이어 그대로 쓰고, 포인트 색 1~2개만 더함 · 글자는 검정(다크는 흰색) (UX-07)</span>
+    <span><i class="sw" style="background:repeating-linear-gradient(45deg,#e4e4e2 0 4px,#ededeb 4px 8px)"></i>빗금 = 확인 중(임시) / 캐릭터 자리</span>
+    <span><i class="sw" style="background:#E0B83A;border-radius:50%"></i>번호 = 아래 메모 설명</span>
+  </div>
+</header>
+
+<!-- ================= 오늘 ================= -->
+<section class="flow">
+  <h2>1. 오늘 탭 — "오늘 무엇을 하면 되나요?"</h2>
+  <p class="desc">지금: 카드 한 장에 5줄(그룹명·제목·목표·진행바·그룹 기준). → 개편: 한 줄 행에 제목·한 줄 정보·행동 하나.</p>
+  <div class="row">
+
+    <div class="item">
+      <div class="cap">오늘 <small>미션 4개 중 1개 완료, 1개 확인 중</small></div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="scroll">
+          <div class="hero2"><div class="t1">11월 25일 수요일</div><div class="main"><div style="flex:1;min-width:0"><div class="t2">2개 남았어요</div></div><div class="charwrap"><div class="bubble">로마서부터<br>해 볼까요?</div><div class="ph" style="width:64px;height:64px">대표<br>캐릭터</div></div></div><div class="seg"><i class="f"></i><i class="p"></i><i class=""></i><i class=""></i></div><div class="segcap">완료 1 · 확인 중 1 · 남음 2</div></div>
+          <span class="pin" style="left:2px;top:56px">1</span>
+          <span class="pin" style="right:2px;top:12px">2</span>
+
+          <div class="secTitle"><span>오늘 할 일</span></div>
+          <div class="card">
+            <div class="task">
+              <div class="ico">성경</div>
+              <div><div class="tt">로마서 함께 읽기</div><div class="mm">오늘 3장 · 새벽 성경모임</div></div>
+              <div class="end"><span class="btn pri">완료</span></div>
+            </div>
+            <div class="task">
+              <div class="ico">독서</div>
+              <div><div class="tt">한 달 한 권</div><div class="mm">12 / 20쪽</div></div>
+              <div class="end"><span class="btn sec">기록</span></div>
+            </div>
+            <div class="task">
+              <div class="ico">운동</div>
+              <div><div class="tt">매일 30분 걷기</div><div class="mm">기록했어요</div></div>
+              <div class="end"><span class="pend">◷ 확인 중</span></div>
+            </div>
+          </div>
+          <span class="pin" style="left:6px;top:226px">3</span>
+          <span class="pin" style="right:6px;top:326px">4</span>
+
+          <div class="card" style="margin-top:12px">
+            <div class="fold"><span>완료 1</span><span>⌄</span></div>
+          </div>
+          <span class="pin" style="left:6px;top:392px">5</span>
+        </div>
+        <div class="tabbar">
+          <div class="on"><i></i>오늘</div><div><i></i>미션</div><div><i></i>채팅</div><div><i></i>기록</div><div><i></i>마이</div>
+        </div>
+      </div>
+      <div class="notes"><b>메모</b><ol>
+        <li>제목은 <b>남은 수</b>(다음 행동 기준), 아래 칸 막대는 미션 하나 = 칸 하나. 자세한 규칙은 1-1.</li>
+        <li>대표 캐릭터(UX-02)가 말풍선으로 다음 할 일을 한마디 제안. 상태마다 표정·말이 바뀜.</li>
+        <li>행 = 제목 + 한 줄 정보. 그룹 기준(80%)·달성 인원은 행에서 빼고 미션 상세로(UX-04).</li>
+        <li>오른쪽 끝은 늘 행동 하나. 오늘 할 양이 정해진 미션(성경 오늘 3장, 자유 체크)은 [완료] 한 번에 결과 화면으로(POL-012 즉시 완료). 양을 적어야 하는 미션(독서 쪽·운동 분)은 [기록](테두리) → 입력 화면. 서버 확인 중이면 빗금 "확인 중". 행 자체를 누르면 언제든 입력 화면(읽은 장 바꾸기 등).</li>
+        <li>완료한 미션은 맨 아래 접힘(RULE-02-02-03 유지).</li>
+      </ol></div>
+    </div>
+
+    <div class="item">
+      <div class="cap">오늘 — 모두 끝낸 날</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="scroll">
+          <div class="hero2"><div class="t1">11월 25일 수요일</div><div class="main"><div style="flex:1;min-width:0"><div class="t2">오늘 다 했어요</div></div><div class="charwrap"><div class="bubble">내일 또<br>만나요!</div><div class="ph" style="width:64px;height:64px">기쁜<br>표정</div></div></div><div class="seg"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div><div class="segcap">완료 4</div></div>
+          <div class="card" style="padding:16px">
+            <div style="font-size:12px;color:var(--sub);margin-bottom:6px">가상 새벽 성경모임</div>
+            <div style="font-size:15px;font-weight:700;margin-bottom:10px">오늘 5명 중 3명이 함께했어요</div>
+            <div class="bar"><i style="width:60%"></i></div>
+          </div>
+          <span class="pin" style="left:6px;top:118px">6</span>
+          <div class="card" style="margin-top:12px"><div class="fold"><span>완료 4</span><span>⌄</span></div></div>
+        </div>
+        <div class="tabbar"><div class="on"><i></i>오늘</div><div><i></i>미션</div><div><i></i>채팅</div><div><i></i>기록</div><div><i></i>마이</div></div>
+      </div>
+      <div class="notes"><b>메모</b><ol start="6">
+        <li>할 일이 없으면 그 자리에 그룹이 함께한 결과를 보여 줌(협동, 순위 없음). 누가 했는지는 보이지 않고 인원만(D-016).</li>
+      </ol></div>
+    </div>
+
+    <div class="item">
+      <div class="cap">오늘 — 미션이 없을 때</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="scroll" style="display:flex;flex-direction:column">
+          <div style="flex:.6"></div>
+          <div style="text-align:center">
+            <div class="ph" style="width:110px;height:110px;margin:0 auto 18px">대표<br>캐릭터<br>손 흔들기</div>
+            <div class="q" style="text-align:center">함께할 목표를<br>정해 볼까요?</div>
+            <div class="qsub" style="text-align:center">그룹을 만들거나 초대받은 링크로 들어와요</div>
+          </div>
+          <div style="flex:1"></div>
+        </div>
+        <div class="cta"><span class="btn pri">그룹 만들기</span><span class="btn sec">초대 코드 입력</span></div>
+        <div class="tabbar"><div class="on"><i></i>오늘</div><div><i></i>미션</div><div><i></i>채팅</div><div><i></i>기록</div><div><i></i>마이</div></div>
+      </div>
+      <div class="notes"><b>메모</b><ol start="7">
+        <li>빈 화면은 위쪽 1/3에 캐릭터 + 질문형 문장 + 버튼 두 개(주 행동 하나만 진한 면). RULE-02-02-05.</li>
+      </ol></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= 오늘 머리 ================= -->
+<section class="flow">
+  <h2>1-1. 오늘 머리 영역 — "지금 어디까지 왔고, 다음은 뭘 하면 되나요?"</h2>
+  <p class="desc">"4개 중 1개 했어요"를 다듬은 안. 앱을 열자마자 읽는 곳이라 숫자 계산 없이 상태와 다음 행동이 한 번에 읽히게 했어요.</p>
+  <div class="cmp"><div class="state"><div class="lab">와이어 첫 안</div><div class="hero" style="padding-bottom:4px"><div class="ph" style="width:56px;height:56px">대표<br>캐릭터</div><div><div class="t1">11월 25일 수요일</div><div class="t2">4개 중 1개<br>했어요</div></div><div class="ring"><b>1/4</b></div></div></div><div class="state"><div class="lab">개선안</div><div class="hero2"><div class="t1">11월 25일 수요일</div><div class="main"><div style="flex:1;min-width:0"><div class="t2">2개 남았어요</div></div><div class="charwrap"><div class="bubble">로마서부터<br>해 볼까요?</div><div class="ph" style="width:64px;height:64px">대표<br>캐릭터</div></div></div><div class="seg"><i class="f"></i><i class="p"></i><i class=""></i><i class=""></i></div><div class="segcap">완료 1 · 확인 중 1 · 남음 2</div></div></div></div>
+  <div class="why" style="margin-top:16px;max-width:1100px"><table>
+    <tr><th style="width:120px">무엇을</th><th style="width:150px">첫 안</th><th style="width:190px">개선안</th><th>이유</th></tr>
+    <tr><td>제목 문장</td><td>"4개 중 1개 했어요"</td><td>"2개 남았어요"</td><td>"n개 중 n개"는 머릿속으로 빼야 남은 양이 나와요. 궁금한 건 <b>남은 양</b>이고 그게 곧 다음 행동. 확인 중인 것은 이미 한 일이라 남은 수에서 뺌</td></tr>
+    <tr><td>진행 표시</td><td>원 + "1/4" (문장과 숫자 중복)</td><td>칸 막대: 미션 하나 = 칸 하나</td><td>칸 수로 바로 셀 수 있고 확정(진한 칸)·확인 중(빗금)·남음(빈 칸)이 나란히 보여요. 원은 작게 그리면 빗금이 안 보임</td></tr>
+    <tr><td>숫자 캡션</td><td>없음</td><td>"완료 1 · 확인 중 1 · 남음 2"</td><td>막대를 말로 한 번 더(무늬만으로 구분하지 않기). 스크린리더는 "오늘 미션 4개 중 완료 1개, 확인 중 1개, 남은 2개"로 읽음</td></tr>
+    <tr><td>캐릭터</td><td>왼쪽 작은 장식</td><td>오른쪽 + 말풍선 한마디</td><td>캐릭터가 <b>다음 할 일 하나</b>를 제안 → 목록을 읽기 전에 시작점이 생김. 제목 → 캐릭터 → 목록 순으로 눈이 흐름</td></tr>
+    <tr><td>상태별 말</td><td>한 가지</td><td>아래 6가지</td><td>확인 중일 땐 축하하지 않고, 저녁엔 부담 없는 제안("한 장만?"). "아직 안 했어요" 같은 탓하는 말은 쓰지 않음</td></tr>
+  </table></div>
+  <h3 style="font-size:14px;margin:22px 0 10px">상태별 모습</h3>
+  <div class="states"><div class="state"><div class="lab">시작 전<small>오전, 하나도 안 함</small></div><div class="hero2"><div class="t1">11월 25일 수요일</div><div class="main"><div style="flex:1;min-width:0"><div class="t2">오늘 할 일 4개</div></div><div class="charwrap"><div class="bubble">로마서부터<br>해 볼까요?</div><div class="ph" style="width:64px;height:64px">기본</div></div></div><div class="seg"><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="segcap">남음 4</div></div></div><div class="state"><div class="lab">하는 중<small>1개 완료·1개 확인 중</small></div><div class="hero2"><div class="t1">11월 25일 수요일</div><div class="main"><div style="flex:1;min-width:0"><div class="t2">2개 남았어요</div></div><div class="charwrap"><div class="bubble">좋아요!<br>다음은 한 달 한 권</div><div class="ph" style="width:64px;height:64px">신남</div></div></div><div class="seg"><i class="f"></i><i class="p"></i><i class=""></i><i class=""></i></div><div class="segcap">완료 1 · 확인 중 1 · 남음 2</div></div></div><div class="state"><div class="lab">남은 건 확인 중뿐<small>모두 기록, 1개 서버 대기</small></div><div class="hero2"><div class="t1">11월 25일 수요일</div><div class="main"><div style="flex:1;min-width:0"><div class="t2">다 기록했어요</div><div class="sub">1개는 연결되면 확인돼요</div></div><div class="charwrap"><div class="bubble">거의 다<br>됐어요</div><div class="ph" style="width:64px;height:64px">기다림</div></div></div><div class="seg"><i class="f"></i><i class="f"></i><i class="f"></i><i class="p"></i></div><div class="segcap">완료 3 · 확인 중 1</div></div></div><div class="state"><div class="lab">모두 확정<small>축하는 이때만</small></div><div class="hero2"><div class="t1">11월 25일 수요일</div><div class="main"><div style="flex:1;min-width:0"><div class="t2">오늘 다 했어요</div><div class="sub">새벽 성경모임 5명 중 3명이 함께했어요</div></div><div class="charwrap"><div class="bubble">내일 또<br>만나요!</div><div class="ph" style="width:64px;height:64px">기쁨</div></div></div><div class="seg"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div><div class="segcap">완료 4</div></div></div><div class="state"><div class="lab">늦은 저녁에 남음<small>밤 9시 이후</small></div><div class="hero2"><div class="t1">11월 25일 수요일</div><div class="main"><div style="flex:1;min-width:0"><div class="t2">1개 남았어요</div></div><div class="charwrap"><div class="bubble">자기 전에<br>한 장만?</div><div class="ph" style="width:64px;height:64px">졸림</div></div></div><div class="seg"><i class="f"></i><i class="f"></i><i class="f"></i><i class=""></i></div><div class="segcap">완료 3 · 남음 1</div></div></div><div class="state"><div class="lab">미션이 많을 때<small>9개 이상</small></div><div class="hero2"><div class="t1">11월 25일 수요일</div><div class="main"><div style="flex:1;min-width:0"><div class="t2">5개 남았어요</div></div><div class="charwrap"><div class="bubble">감사 한 줄<br>먼저 할까요?</div><div class="ph" style="width:64px;height:64px">기본</div></div></div><div class="seg"><i style="flex:none;width:36%;background:var(--prog)"></i><i class="p" style="flex:none;width:9%"></i><i></i></div><div class="segcap">완료 4 · 확인 중 1 · 남음 5</div></div></div></div>
+  <div class="notes" style="max-width:1100px"><b>문구 규칙</b><ol>
+    <li>제목은 늘 <b>남은 수</b> 또는 끝난 상태 한 문장. 숫자는 하나만.</li>
+    <li>말풍선은 남은 미션 중 맨 위(오늘 목록 첫 행) 이름으로 제안. 12자 안팎, 두 줄 이하.</li>
+    <li>축하("다 했어요" + 기쁜 표정 + 주황 감정색)는 모두 서버 확정된 뒤에만. 확인 중이 남아 있으면 "다 기록했어요".</li>
+    <li>그룹 이야기는 모두 끝낸 뒤에만 한 줄("5명 중 3명이 함께했어요"). 누가 했는지·순위는 없음(D-016).</li>
+    <li>미션이 8개를 넘으면 칸 대신 이어진 막대(확정·확인 중·남음 비율). 캡션 숫자는 그대로.</li>
+  </ol></div>
+</section>
+
+<!-- ================= 완료 흐름 ================= -->
+<section class="flow">
+  <h2>2. 미션 완료 흐름 — "오늘 얼마나 했나요?"</h2>
+  <p class="desc">지금: 시트 한 장에 체크·추가·메모·안내문 2개·버튼. → 개편: [완료]는 바로 결과 화면, [기록]이나 행을 누르면 입력 화면(질문 하나) → 결과 화면.</p>
+  <div class="row">
+
+    <div class="item">
+      <div class="cap">입력 — 성경 <small>행을 눌러 읽은 장을 바꿀 때</small></div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="appbar"><span class="back">‹</span></div>
+        <div class="scroll">
+          <div class="q">오늘 어디까지<br>읽었나요?</div>
+          <div class="qsub">로마서 함께 읽기 · 목표 3장</div>
+          <span class="pin" style="left:4px;top:86px">1</span>
+          <div class="card">
+            <div class="check"><span class="box on">✓</span><span style="font-weight:600">로마서 3장</span><span class="tag">공통</span></div>
+            <div class="check"><span class="box on">✓</span><span style="font-weight:600">로마서 4장</span></div>
+            <div class="check"><span class="box on">✓</span><span style="font-weight:600">로마서 5장</span></div>
+            <div class="check faint"><span class="box"></span><span>로마서 6장</span></div>
+          </div>
+          <div class="card" style="margin-top:12px"><div class="more"><span>＋ 묵상 메모 남기기</span><span>⌄</span></div></div>
+          <span class="pin" style="left:4px;top:330px">2</span>
+        </div>
+        <div class="cta"><span class="btn pri">3장 완료</span></div>
+        <span class="pin" style="right:14px;bottom:44px">3</span>
+      </div>
+      <div class="notes"><b>메모</b><ol>
+        <li>제목은 질문 하나. 미션 이름·목표는 그 아래 한 줄.</li>
+        <li>메모는 접어 둠. 공유·번역본 안내 같은 상시 안내문은 없앰((i)나 처음 한 번만).</li>
+        <li>하단 고정 버튼에 결과를 미리 적음("3장 완료"). 목표보다 적으면 "2장 기록"으로 바뀜(D-017).</li>
+      </ol></div>
+    </div>
+
+    <div class="item">
+      <div class="cap">입력 — 독서·운동·숫자 <small>큰 숫자 + 빠른 값</small></div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="appbar"><span class="back">‹</span></div>
+        <div class="scroll" style="display:flex;flex-direction:column;padding-bottom:0">
+          <div class="q">오늘 몇 쪽<br>읽었나요?</div>
+          <div class="qsub">한 달 한 권 · 오늘 목표 20쪽</div>
+          <div class="big">12<small>쪽</small></div>
+          <div class="goalbar"><i></i></div>
+          <div class="muted" style="font-size:12px;margin:0 2px">목표까지 8쪽</div>
+          <div class="chips"><span class="chip">+5쪽</span><span class="chip">+10쪽</span><span class="chip on">목표만큼</span></div>
+          <span class="pin" style="left:4px;top:150px">4</span>
+          <span class="pin" style="left:4px;top:262px">5</span>
+        </div>
+        <div class="cta" style="padding-bottom:6px"><span class="btn sec" style="background:var(--fill);border-color:var(--fill)">12쪽 기록</span></div>
+        <div class="pad"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>00</div><div>0</div><div>←</div></div>
+        <div style="height:10px"></div>
+      </div>
+      <div class="notes"><b>메모</b><ol start="4">
+        <li>숫자는 크게, 목표까지 남은 양은 막대 + 한 줄.</li>
+        <li>빠른 값 칩: 자주 쓰는 양과 "목표만큼". 운동은 +10분, 자유 숫자는 단위에 맞춤(D-020·021).</li>
+        <li>목표 미달이면 버튼이 연한 면 "기록", 채우면 진한 면 "완료"로 바뀜 → 달성 여부가 버튼에서 보임.</li>
+        <li>사진(운동)은 입력 아래 접힌 "＋ 사진 더하기".</li>
+      </ol></div>
+    </div>
+
+    <div class="item">
+      <div class="cap">결과 — 확정됨 <small>서버 확인 완료</small></div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="result">
+          <div class="ph">대표 캐릭터<br>축하 반응<br>0.3~0.7초</div>
+          <h3>로마서 함께 읽기를<br>완료했어요</h3>
+          <p>오늘 3장 · 연속 4일째</p>
+          <div class="card together">
+            <div class="l1">가상 새벽 성경모임</div>
+            <div class="l2">오늘 5명 중 3명이 함께했어요</div>
+            <div class="bar"><i style="width:60%"></i></div>
+          </div>
+          <span class="pin" style="left:18px;top:120px">7</span>
+          <span class="pin" style="left:18px;top:402px">8</span>
+        </div>
+        <div class="cta"><span class="btn pri">확인</span><span class="btn sec">채팅에 공유하기</span></div>
+        <span class="pin" style="right:14px;bottom:58px">9</span>
+      </div>
+      <div class="notes"><b>메모</b><ol start="7">
+        <li>축하 연출(캐릭터 반응·주황 감정색, UX-03)은 <b>확정 뒤에만</b>. 팝업 없이 한 화면.</li>
+        <li>끝은 협동 정보: 그룹이 오늘 함께한 인원과 진행. 이름·순위 없음(D-016, RULE-00-02-04).</li>
+        <li>주 행동 하나(확인 → 오늘로 돌아감). 공유는 선택(자동 공유 설정은 미션 설정으로 이동).</li>
+      </ol></div>
+    </div>
+
+    <div class="item">
+      <div class="cap">결과 — 확인 중 <small>오프라인·서버 대기</small></div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>✈ ▮</span></div>
+        <div class="result">
+          <div class="clock"></div>
+          <h3>기록했어요</h3>
+          <p>인터넷에 연결되면 확인돼요.<br>확인되면 오늘 화면에 체크가 표시돼요.</p>
+          <div class="card together" style="background:repeating-linear-gradient(45deg,#f1f1ef 0 6px,#fafaf9 6px 12px)">
+            <div class="l1">기록한 내용</div>
+            <div class="l2" style="margin:0">로마서 3·4·5장</div>
+          </div>
+          <span class="pin" style="left:18px;top:150px">10</span>
+        </div>
+        <div class="cta"><span class="btn pri">확인</span></div>
+      </div>
+      <div class="notes"><b>메모</b><ol start="10">
+        <li>임시 상태는 시계 + "기록했어요" + 확인 조건 한 줄. 체크·축하·그룹 인원 없음(POL-012, 확정처럼 보이지 않게). 서버가 거절하면 같은 자리에 이유 + "다시 확인"(D-018).</li>
+      </ol></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 기록 ================= -->
+<section class="flow">
+  <h2>3. 기록 탭 — "지난날 어떻게 해 왔나요?"</h2>
+  <p class="desc">지금: 미션마다 주간 달력이 반복돼 길어짐. → 개편: 머리 문장 하나 + 달력 하나 + 고른 날의 목록.</p>
+  <div class="row">
+    <div class="item">
+      <div class="cap">기록 <small>이번 달</small></div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="scroll">
+          <div class="summary">
+            <div class="s1">이번 달 18일 동안<br>32번 해냈어요</div>
+            <div class="s2">지난달보다 4번 더 했어요</div>
+          </div>
+          <span class="pin" style="left:4px;top:10px">1</span>
+          <div class="stats"><div>지금 연속<b>3일</b></div><div>최고 연속<b>5일</b></div><div>목표 달성<b>12번</b></div></div>
+          <span class="pin" style="right:4px;top:100px">2</span>
+          <div class="card cal">
+            <div class="calhead"><span>‹</span><span>2026년 11월</span><span>›</span></div>
+            <div class="grid7">
+              <div class="wd">일</div><div class="wd">월</div><div class="wd">화</div><div class="wd">수</div><div class="wd">목</div><div class="wd">금</div><div class="wd">토</div>
+              <div class="d l2">1<i></i></div><div class="d l3">2<i></i></div><div class="d l1">3<i></i></div><div class="d">4<i></i></div><div class="d l2">5<i></i></div><div class="d l3">6<i></i></div><div class="d l2">7<i></i></div>
+              <div class="d l3">8<i></i></div><div class="d l3">9<i></i></div><div class="d l1">10<i></i></div><div class="d l2">11<i></i></div><div class="d">12<i></i></div><div class="d l2">13<i></i></div><div class="d l3">14<i></i></div>
+              <div class="d l3">15<i></i></div><div class="d l2">16<i></i></div><div class="d l3">17<i></i></div><div class="d l1">18<i></i></div><div class="d l2">19<i></i></div><div class="d l3">20<i></i></div><div class="d l2">21<i></i></div>
+              <div class="d l3">22<i></i></div><div class="d l3">23<i></i></div><div class="d sel">24<i></i></div><div class="d l1">25<i></i></div><div class="d x">26</div><div class="d x">27</div><div class="d x">28</div>
+            </div>
+          </div>
+          <span class="pin" style="left:4px;top:180px">3</span>
+          <div class="secTitle" style="margin-top:14px"><span>11월 24일 화요일</span><span class="faint" style="font-weight:400">3개 중 3개</span></div>
+          <div class="card daylist">
+            <div class="task"><div class="ico">성경</div><div><div class="tt">로마서 함께 읽기</div><div class="mm">3장</div></div><div class="end"><span class="done">✓</span></div></div>
+            <div class="task"><div class="ico">운동</div><div><div class="tt">매일 30분 걷기</div><div class="mm">32분</div></div><div class="end"><span class="done">✓</span></div></div>
+          </div>
+          <span class="pin" style="left:4px;top:488px">4</span>
+        </div>
+        <div class="tabbar"><div><i></i>오늘</div><div><i></i>미션</div><div><i></i>채팅</div><div class="on"><i></i>기록</div><div><i></i>마이</div></div>
+      </div>
+      <div class="notes"><b>메모</b><ol>
+        <li>머리는 문장 하나 + 지난달 비교(나와의 비교만, 남과 비교 없음).</li>
+        <li>숫자 3개는 이름을 붙여 기준을 분명히("지금 연속 3일").</li>
+        <li>달력 하나: 날짜 아래 점 진하기 = 그날 채운 비율(점 + 낭독 "3개 중 3개"). 미션이 늘어도 길이가 같음.</li>
+        <li>고른 날의 목록. 행을 누르면 그날 기록 상세(정정은 상세에서, D-017).</li>
+      </ol></div>
+    </div>
+
+    <div class="item" style="width:520px">
+      <div class="cap">와이어에서 확인할 것</div>
+      <div class="notes" style="margin-top:0;background:#fff;border-color:#ddd">
+        <b>검토 질문</b>
+        <ol>
+          <li><b>오늘 머리</b>: 제목을 "남은 수"로, 캐릭터가 말풍선으로 다음 할 일을 제안하게 바꿨어요(1-1). 말풍선이 귀찮게 느껴질까요?</li>
+          <li><b>오늘</b>: 행에서 그룹 기준(80%)과 달성 인원을 뺐어요. 미션 상세에서만 보여도 괜찮을까요?</li>
+          <li><b>오늘</b>: 입력이 필요한 미션은 [기록], 바로 끝나는 미션은 [완료]로 버튼 이름을 나눴어요. 이해하기 쉬운가요?</li>
+          <li><b>완료</b>: 성경은 [완료] 한 번에 오늘 장을 채우고, 다른 장을 읽었을 때만 행을 눌러 입력 화면에서 고쳐요. 매일 쓰기에 이 정도 가벼우면 될까요?</li>
+          <li><b>결과</b>: 완료 화면에 "연속 n일째"를 넣었어요. 부담을 주는 표현이라면 뺄 수 있어요.</li>
+          <li><b>기록</b>: 미션별 주간 달력 대신 달력 하나로 합쳤어요. 미션별로 보고 싶을 때는 달력 위 미션 칩으로 거를 수 있게 할까요?</li>
+          <li><b>채팅</b>: 완료 카드를 한 줄 문장으로 줄였어요. 메모·읽은 장은 작성자가 고른 경우에만 둘째 줄에 보여요.</li>
+          <li><b>그룹</b>: 만들 때 소개 글을 빼고 2단계로 줄였어요. 소개는 그룹 설정에서 나중에 써도 될까요?</li>
+        </ol>
+        <b style="margin-top:12px">다음 단계(2단계)에서 할 일</b>
+        <ol>
+          <li>버튼은 지금 검정 그대로(UX-06), 진행 막대·확정 체크는 브랜드 초록, 빗금 → 확인 중 표시, 캐릭터 자리 → 대표 캐릭터 실제 포즈</li>
+          <li>새 컴포넌트: TaskRow, QuestionHeader, BottomCTA, QuickChips, NumberPad, ResultView, MonthCalendar</li>
+          <li>다크·200% 글자·스크린리더 문구까지 갤러리로 확인</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= 채팅 ================= -->
+<section class="flow">
+  <h2>4. 채팅 — "우리 그룹은 지금 어때요?"</h2>
+  <p class="desc">지금: 방 목록 아이콘이 모두 같고, 완료 카드가 커서 대화가 묻힘. 공유 시트에 설명·선택이 많음. → 개편: 방을 캐릭터로 구별, 완료 카드는 한 줄 문장, 공유는 미리보기 먼저.</p>
+  <div class="row"><div class="item"><div class="cap">채팅 목록 <small>그룹마다 방 하나</small></div><div class="phone"><div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="scroll">
+  <div class="q" style="margin:8px 2px 14px">채팅</div>
+  <div class="card">
+    <div class="room"><div class="ph" style="width:44px;height:44px">그룹<br>캐릭터</div><div><div class="nm">새벽 성경모임</div><div class="pv">새벽별: 오늘도 다들 화이팅이에요!</div></div><div class="rt">오전 8:40<br><span class="dot"></span></div></div>
+    <div class="room"><div class="ph" style="width:44px;height:44px">그룹<br>캐릭터</div><div><div class="nm">운동모임</div><div class="pv">가상러너님이 매일 30분 걷기를 완료했어요</div></div><div class="rt">어제</div></div>
+    <div class="room"><div class="ph" style="width:44px;height:44px">그룹<br>캐릭터</div><div><div class="nm">독서모임</div><div class="pv faint">아직 대화가 없어요</div></div><div class="rt"></div></div>
+  </div><span class="pin" style="left:6px;top:96px">1</span><span class="pin" style="right:6px;top:96px">2</span></div><div class="tabbar"><div><i></i>오늘</div><div><i></i>미션</div><div class="on"><i></i>채팅</div><div><i></i>기록</div><div><i></i>마이</div></div></div><div class="notes"><b>메모</b><ol start="1"><li>방마다 그룹 대표 캐릭터(그룹 사진 대신). 같은 아이콘 반복을 없애 방을 바로 구별.</li><li>새 소식은 숫자 없는 점 하나(POL-020). 미리보기는 마지막 말 한 줄, 완료 카드도 문장으로.</li></ol></div></div><div class="item"><div class="cap">채팅방 <small>대화 + 완료 카드</small></div><div class="phone"><div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="appbar"><span class="back">‹</span><b style="font-size:16px">새벽 성경모임</b><span class="faint" style="font-size:12px">5명</span></div><div class="scroll">
+  <div class="chips" style="margin:4px 0 10px"><span class="chip on">전체</span><span class="chip">미션 소식</span></div>
+  <div class="msgs">
+    <div class="daysep">11월 25일 수요일</div>
+    <div><div class="who"><span class="ph"></span>새벽별 · 오전 7:10</div><span class="bub">오늘도 다들 화이팅이에요!</span></div>
+    <div><div class="mcard"><div class="ico">성경</div><div><div class="a">가상러너님이 로마서 함께 읽기를 완료했어요</div><div class="b">오전 8:00</div></div></div>
+      <div class="reacts"><span>♥ 2</span><span>👏 1</span><span>＋</span><span>댓글 1</span></div></div>
+    <div class="me"><span class="bub">저도 방금 읽었어요</span><div class="time">오전 8:40</div></div>
+  </div><span class="pin" style="left:6px;top:6px">3</span><span class="pin" style="left:6px;top:150px">4</span><span class="pin" style="right:6px;top:270px">5</span></div><div class="inputbar"><div class="f">메시지 보내기</div><div class="s">↑</div></div></div><div class="notes"><b>메모</b><ol start="3"><li>거르기 칩 두 개만: 전체 / 미션 소식(완료 카드만).</li><li>완료 카드는 한 줄 문장 + 유형 아이콘으로 작게. 반응·댓글은 카드 아래 한 줄. 메모·양은 작성자가 공유를 고른 경우에만(D-025).</li><li>내 말은 오른쪽 연회색 말풍선. 남의 말은 흰 말풍선. 보내기 버튼만 검정.</li></ol></div></div><div class="item"><div class="cap">완료 카드 올리기 <small>완료 화면 → [채팅에 공유하기]</small></div><div class="phone"><div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="appbar"><span class="back">‹</span></div><div class="scroll">
+  <div class="q">새벽 성경모임에<br>이렇게 올릴까요?</div>
+  <div class="qsub">미션 이름과 완료 사실은 늘 보여요</div>
+  <div class="mcard" style="max-width:none;margin-bottom:14px"><div class="ico">성경</div><div><div class="a">가상사용자님이 로마서 함께 읽기를 완료했어요</div><div class="b">로마서 3·4·5장 · "말씀이 마음에 남네요"</div></div></div>
+  <div class="card"><div class="check"><span class="box on">✓</span><span style="font-weight:600">읽은 장 함께 보이기</span></div><div class="check"><span class="box"></span><span style="font-weight:600">한마디 남기기</span></div></div><span class="pin" style="left:4px;top:76px">6</span><span class="pin" style="left:4px;top:186px">7</span></div><div class="cta"><span class="btn pri">올리기</span></div></div><div class="notes"><b>메모</b><ol start="6"><li>지금의 시트(설명·체크·입력·미리보기·버튼)를 한 화면 질문으로. 미리보기가 맨 위 = 무엇이 올라가는지 먼저 보임.</li><li>더 보일 것만 체크로 고름(기본은 이름·완료만). 사진·메모는 고른 것만.</li></ol></div></div><div class="item"><div class="cap">카드 댓글 <small>완료 카드를 눌렀을 때</small></div><div class="phone"><div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="appbar"><span class="back">‹</span><b style="font-size:16px">댓글</b></div><div class="scroll">
+  <div class="mcard" style="max-width:none;margin:4px 0 6px"><div class="ico">성경</div><div><div class="a">가상러너님이 로마서 함께 읽기를 완료했어요</div><div class="b">오전 8:00</div></div></div>
+  <div class="reacts" style="margin-bottom:16px"><span>♥ 2</span><span>👏 1</span><span>＋</span></div>
+  <div class="lbl" style="margin-top:0">댓글 1</div>
+  <div class="msgs"><div><div class="who"><span class="ph"></span>새벽별 · 오전 8:35</div><span class="bub">저도요!</span></div></div><span class="pin" style="left:4px;top:6px">8</span></div><div class="inputbar"><div class="f">댓글 달기</div><div class="s">↑</div></div></div><div class="notes"><b>메모</b><ol start="8"><li>카드는 채팅방과 같은 모양 그대로 맨 위(맥락 유지). 반응은 쓰인 것만 + "＋"(D-023).</li></ol></div></div></div>
+</section>
+
+<!-- ================= 그룹 ================= -->
+<section class="flow">
+  <h2>5. 그룹 만들기·참여 — "누구와 함께할까요?"</h2>
+  <p class="desc">지금: 그룹 만들기 한 화면에 이름·소개·주 시작·승인 토글·안내문, 초대 화면에 코드·새 코드 설정·코드 목록이 함께. → 개편: 질문 하나씩 2단계, 만든 뒤 바로 초대·첫 미션.</p>
+  <div class="row"><div class="item"><div class="cap">그룹 만들기 ① 이름 <small>미션 탭 → 새 그룹</small></div><div class="phone"><div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="appbar"><span class="back">‹</span></div><div class="scroll">
+  <div class="steps">1 / 2</div>
+  <div class="q">그룹 이름을<br>정해 주세요</div>
+  <div class="qsub">그룹원에게 보이는 이름이에요</div>
+  <div class="field">새벽 성경모임<span style="font-weight:300">|</span></div>
+  <div class="count">7 / 20</div><span class="pin" style="left:4px;top:4px">1</span><span class="pin" style="left:4px;top:150px">2</span></div><div class="cta"><span class="btn pri">다음</span></div></div><div class="notes"><b>메모</b><ol start="1"><li>한 화면에 하나만 묻는 2단계. 단계 표시 "1 / 2"로 끝이 보이게.</li><li>소개 글은 만들 때 묻지 않음 → 그룹 설정에서 나중에(지금은 선택 칸이라도 결정 부담).</li></ol></div></div><div class="item"><div class="cap">그룹 만들기 ② 방식 <small></small></div><div class="phone"><div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="appbar"><span class="back">‹</span></div><div class="scroll">
+  <div class="steps">2 / 2</div>
+  <div class="q">어떻게<br>모일까요?</div>
+  <div class="lbl">누가 들어올 수 있나요?</div>
+  <div class="opt on"><span class="radio"></span><div><div class="a">초대 코드가 있으면 바로</div><div class="b">작은 모임에 좋아요</div></div></div>
+  <div class="opt"><span class="radio"></span><div><div class="a">내가 승인한 사람만</div><div class="b">코드가 퍼져도 안심이에요</div></div></div>
+  <div class="lbl">한 주는 언제 시작하나요?</div>
+  <div class="segbtn"><span class="on">월요일</span><span>일요일</span></div>
+  <div class="qsub" style="margin-top:8px">주간 기록과 보충 기한의 기준이에요</div><span class="pin" style="left:4px;top:96px">3</span><span class="pin" style="left:4px;top:330px">4</span></div><div class="cta"><span class="btn pri">그룹 만들기</span></div></div><div class="notes"><b>메모</b><ol start="3"><li>토글("가입 승인 받기") 대신 결과가 보이는 두 선택지. 설명은 한 줄 이유만.</li><li>주 시작은 두 칸 선택. 설명은 아래 한 줄. "검색되지 않아요" 안내는 초대 화면으로 옮김.</li></ol></div></div><div class="item"><div class="cap">만든 뒤 — 초대 <small>그룹 만들기 결과</small></div><div class="phone"><div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="scroll">
+  <div class="result" style="padding:0;justify-content:flex-start;margin-top:30px">
+    <div class="ph" style="width:96px;height:96px">대표<br>캐릭터<br>손 흔들기</div>
+    <h3>새벽 성경모임을<br>만들었어요</h3>
+    <p>함께할 사람에게 초대 코드를 보내 주세요</p>
+    <div class="card" style="width:100%;margin-top:20px;padding:16px">
+      <div class="code">ABCD-1234</div>
+      <div class="faint" style="font-size:11.5px;margin-bottom:12px">12월 1일까지 · 그룹은 검색되지 않아요</div>
+      <div style="display:flex;gap:8px"><span class="btn sec" style="flex:1">코드 복사</span><span class="btn sec" style="flex:1">공유하기</span></div>
+    </div>
+  </div><span class="pin" style="left:4px;top:330px">5</span></div><div class="cta"><span class="btn pri">첫 미션 만들기</span><span class="btn sec" style="border:none;background:none;color:var(--sub)">나중에</span></div></div><div class="notes"><b>메모</b><ol start="5"><li>만들자마자 다음 할 일(초대 → 첫 미션)을 한 화면에. 코드 기간·한 명만 쓰기 같은 설정은 초대 화면 "코드 설정"으로.</li><li>주 행동은 "첫 미션 만들기"(검정). 빈 그룹으로 남지 않게.</li></ol></div></div></div>
+  <div class="row" style="margin-top:28px"><div class="item"><div class="cap">참여 ① 코드 입력 <small>오늘 빈 화면·미션 탭 → 초대 코드 입력</small></div><div class="phone"><div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="appbar"><span class="back">‹</span></div><div class="scroll">
+  <div class="q">초대 코드를<br>입력해 주세요</div>
+  <div class="qsub">받은 링크로 들어오면 자동으로 채워져요</div>
+  <div class="codebox"><i>A</i><i>B</i><i>C</i><i>D</i><span style="align-self:center;color:var(--faint)">-</span><i>1</i><i class="cur"></i><i></i><i></i></div><span class="pin" style="left:4px;top:150px">7</span></div><div class="cta"><span class="btn sec" style="background:var(--fill);border-color:var(--fill);color:var(--faint)">다음</span></div></div><div class="notes"><b>메모</b><ol start="7"><li>칸 나뉜 코드 입력(붙여넣기 지원). 다 채우기 전엔 버튼이 연한 면.</li></ol></div></div><div class="item"><div class="cap">참여 ② 확인 <small></small></div><div class="phone"><div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="appbar"><span class="back">‹</span></div><div class="scroll">
+  <div class="q">새벽 성경모임에<br>참여할까요?</div>
+  <div class="qsub">멤버 5명 · 관리자가 승인하면 들어가요</div>
+  <div class="lbl">이 그룹에서 쓸 이름</div>
+  <div class="card" style="display:flex;gap:12px;align-items:center;padding:12px 14px"><div class="ph" style="width:36px;height:36px;font-size:8px">내<br>캐릭터</div><div style="font-size:15px;font-weight:700">가상사용자</div><span class="faint" style="margin-left:auto;font-size:12px">바꾸기</span></div>
+  <div class="qsub" style="margin-top:8px">캐릭터는 참여한 뒤 그룹 프로필에서 바꿀 수 있어요</div><span class="pin" style="left:4px;top:4px">8</span><span class="pin" style="left:4px;top:176px">9</span></div><div class="cta"><span class="btn pri">가입 요청 보내기</span></div></div><div class="notes"><b>메모</b><ol start="8"><li>질문 제목에 그룹 이름. 승인 방식은 한 줄(승인 필요 없으면 버튼이 "참여하기").</li><li>닉네임은 기본 프로필 이름으로 미리 채움. 겹치면 그 자리에 이유(지금처럼 빨간 칸 대신 아래 한 줄).</li></ol></div></div><div class="item"><div class="cap">참여 ③ 요청 보냄 <small>승인 대기</small></div><div class="phone"><div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="scroll">
+  <div class="result" style="padding:0;margin-top:150px;flex:none">
+    <div class="clock"></div>
+    <h3>가입을 요청했어요</h3>
+    <p>관리자가 승인하면 알림으로 알려 드려요.<br>그 전까지는 그룹 내용이 보이지 않아요.</p>
+  </div><span class="pin" style="left:4px;top:160px">10</span></div><div class="cta"><span class="btn pri">확인</span></div></div><div class="notes"><b>메모</b><ol start="10"><li>승인 대기도 "확인 중"과 같은 모양(시계 + 한 문장)으로 통일. 바로 참여되는 그룹은 ③ 대신 "참여했어요" + 첫 미션 목록으로.</li></ol></div></div></div>
+</section>
+<footer>1단계 와이어프레임 · 2026-11-24 (오늘 머리·채팅·그룹 추가) · 계획 <code>docs/design/REDESIGN_PLAN.md</code> · 결정 <code>docs/decisions/PROJECT_DECISIONS.md</code> UX-01~UX-06</footer>

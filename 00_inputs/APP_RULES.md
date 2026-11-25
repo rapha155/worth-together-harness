@@ -1,0 +1,21 @@
+# 같이의가치 프로젝트 규칙
+
+- 구현 전 `docs/spec/00_PROJECT/DECISION_LOG.md`(POL-001~025, TBD 목록)와 대상 기능 MD를 읽는다. 문서 충돌 시 DECISION_LOG 우선.
+- 작업은 `DEVELOPMENT_ROADMAP.md`의 Epic 순서(EP-01→EP-08)로, Epic마다 작게 진행하고 사용자 검토 후 다음으로 간다.
+- TBD(라이선스·SMS·복구·캐릭터 에셋·보관 기간·분모)는 임의로 정하지 않고 인터페이스/TODO(TBD-xxx)로 격리한다.
+- 제외 기능: 1:1 채팅, 동영상 인증, 공개 그룹 탐색, 개인 순위 경쟁, 유료 상점, 공개 피드.
+- 화면/상태관리(Riverpod)/도메인/Firestore 어댑터/보안 규칙/테스트를 분리한다.
+- 임시 완료(pending)와 서버 확정(confirmed)을 화면·문구에서 반드시 구분한다.
+- 디자인은 `lib/core/design_system/design_system.dart`만 import해서 쓴다. 원칙·토큰은 `docs/design/DESIGN_SYSTEM.md`.
+- 색은 `AppColors` 의미 토큰(Palette 직접 사용 금지), 간격 `AppSpacing`, 글자 `AppTypography`/테마. 하드코딩 금지.
+- 색(v4, UX-22): 바탕 아이보리·글자와 선은 잉크(다크는 밤색·크림), 카드 면 없이 여백·이름표로 구분하고 구간 위 선은 긋지 않는다(줄 사이만 옅은 선 `AppStroke.hairline` 0.5). 굵은 글씨는 600, 700은 쓰지 않는다. 포인트는 노랑 `primary`/`marker`(주요 버튼·형광펜)·보라 `social`(함께·소식)·캐릭터 주황 `accent`(감정) 셋뿐, 글자색으로 쓰지 않는다. 진행·완료(`progress`·`success`)는 잉크. 만화 부품(버튼 잉크 테두리·그림자 2px, 말풍선, 칸 막대, 완료 체크, 꼭지 번호) 외에는 장식하지 않는다. 아이콘은 꼭 필요한 곳만, Phosphor(`AppIcons`)만 쓰고 뒤에 면·원 없이(UX-14·053). 단 목표·배지 그림은 `IllustImage`(`assets/illust`, UX-21). 버튼은 `AppButton`(알약형, 중복 탭 방지).
+- 글자는 20·16·13 세 크기만(한 화면 세 가지, 최소 13), 여백은 `AppSpacing`의 이름(gutter 20·header 32·section 40·label 12·row 16·related 8·tight 4)만 쓴다. 반투명 색 대신 불투명 Soft 토큰 (UX-10~UX-12).
+- UX/UI 개편 중: 계획 `docs/design/REDESIGN_PLAN.md`, 와이어 `docs/design/redesign/wireframes.html`. 새 화면은 v3 패턴(`TaskRow`·`QuestionHeader`·`BottomCta`·`ResultView`·`SegmentProgress`·`MonthCalendar`·`Mascot` 등)으로 조립한다.
+- 다크에서 깨지지 않아야 하고(글자 200% 확인은 하지 않는다, 2026-11-24 사용자 요청), 새 색 조합은 contrast_test에 추가해 AA를 확인한다.
+- 한글 안내 문장은 `KoText`로 어절 단위 줄바꿈한다.
+- UI 수정 후 `flutter test tool/shots/shots_test.dart --update-goldens`로 캡처를 다시 만들고 `tool/shots/index.html`로 확인한다.
+- 화면을 만들거나 고칠 때는 `docs/design/DESIGN_SYSTEM.md` 9장 '화면 점검표'(선·설명 글·기본값 입력·정렬·부품 통일, UX-23)를 하나씩 확인한다.
+- 완료 보고에는 변경 파일, 실행한 테스트 결과, 남은 TODO·TBD, 보안/비용 위험을 적는다.
+- 앱 버전은 `X.Y.Z`로 3.3.1부터 시작해 배포마다 끝자리만 올린다(3.3.1 → 3.3.2). 큰 변경은 `next-minor`(3.4.0)·`next-major`(4.0.0). 빌드 번호는 `X*10000+Y*100+Z`(30301). 손으로 고치지 말고 `dart run tool/version.dart next`로 올리고, 출시 빌드는 `$(dart run tool/version.dart args)`를 붙인다(D-046).
+- 스토어 업데이트 문구(Google Play '출시 노트', App Store '이 버전의 새로운 기능')는 어떤 배포든 `버그 수정 및 성능 개선` 한 문장으로만 쓴다. 기능 설명·버전별 내용을 쓰지 않는다(D-050). `dart run tool/version.dart notes`가 같은 문장을 출력한다.
+- 앱·서버·보안 규칙이 함께 지키는 값은 `firebase/contract.json`에 두고 양쪽 테스트로 확인한다.

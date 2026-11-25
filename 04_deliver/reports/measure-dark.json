@@ -1,0 +1,488 @@
+{
+  "date": "2026-11-25",
+  "tokens": [
+    {
+      "name": "바탕 background",
+      "hex": "#FAF7ED"
+    },
+    {
+      "name": "바탕 background",
+      "hex": "#1C1B18"
+    },
+    {
+      "name": "면 surface / surfaceMuted",
+      "hex": "#FFFDF7"
+    },
+    {
+      "name": "면 surface / surfaceMuted",
+      "hex": "#F1ECDD"
+    },
+    {
+      "name": "면 surface / surfaceMuted",
+      "hex": "#24231F"
+    },
+    {
+      "name": "면 surface / surfaceMuted",
+      "hex": "#33312B"
+    },
+    {
+      "name": "선 border / borderStrong",
+      "hex": "#D9D3C2"
+    },
+    {
+      "name": "선 border / borderStrong",
+      "hex": "#BDB6A3"
+    },
+    {
+      "name": "선 border / borderStrong",
+      "hex": "#48453B"
+    },
+    {
+      "name": "선 border / borderStrong",
+      "hex": "#5E5A4F"
+    },
+    {
+      "name": "잉크 ink",
+      "hex": "#242424"
+    },
+    {
+      "name": "잉크 ink",
+      "hex": "#F3EEDF"
+    },
+    {
+      "name": "글자 text / textSecondary / textTertiary",
+      "hex": "#242424"
+    },
+    {
+      "name": "글자 text / textSecondary / textTertiary",
+      "hex": "#4A463F"
+    },
+    {
+      "name": "글자 text / textSecondary / textTertiary",
+      "hex": "#5E594F"
+    },
+    {
+      "name": "글자 text / textSecondary / textTertiary",
+      "hex": "#F3EEDF"
+    },
+    {
+      "name": "글자 text / textSecondary / textTertiary",
+      "hex": "#D3CDBC"
+    },
+    {
+      "name": "글자 text / textSecondary / textTertiary",
+      "hex": "#B5AF9F"
+    },
+    {
+      "name": "버튼 primary·shadow",
+      "hex": "#FFDA55"
+    },
+    {
+      "name": "버튼 primary·shadow",
+      "hex": "#24231F"
+    },
+    {
+      "name": "버튼 primary·shadow",
+      "hex": "#F5DA66"
+    },
+    {
+      "name": "형광펜 marker",
+      "hex": "#FFDA55"
+    },
+    {
+      "name": "형광펜 marker",
+      "hex": "#F5DA66"
+    },
+    {
+      "name": "함께 social",
+      "hex": "#C6B5FF"
+    },
+    {
+      "name": "감정 accent",
+      "hex": "#FF7043"
+    },
+    {
+      "name": "감정 accent",
+      "hex": "#FF8A65"
+    },
+    {
+      "name": "오류 error",
+      "hex": "#B3261E"
+    },
+    {
+      "name": "오류 error",
+      "hex": "#F2B8B5"
+    },
+    {
+      "name": "- 브랜드 초록 #287F65는 팔레트에 확정값으로만 남아 있다(앱 화면에서는 쓰지 않음).",
+      "hex": "#287F65"
+    }
+  ],
+  "results": [
+    {
+      "screen": "01-today.html",
+      "offToken": [],
+      "colors": [
+        "#D3CDBC",
+        "#F3EEDF",
+        "#F5DA66",
+        "#1C1B18",
+        "#33312B",
+        "#48453B",
+        "#24231F",
+        "#5E5A4F",
+        "#C6B5FF"
+      ],
+      "contrast": [],
+      "smallText": [],
+      "touch": [],
+      "unmeasured": []
+    },
+    {
+      "screen": "01b-today-after-record.html",
+      "offToken": [],
+      "colors": [
+        "#D3CDBC",
+        "#F3EEDF",
+        "#F5DA66",
+        "#1C1B18",
+        "#33312B",
+        "#48453B",
+        "#24231F",
+        "#C6B5FF"
+      ],
+      "contrast": [],
+      "smallText": [],
+      "touch": [],
+      "unmeasured": []
+    },
+    {
+      "screen": "02-missions.html",
+      "offToken": [],
+      "colors": [
+        "#F3EEDF",
+        "#D3CDBC",
+        "#C6B5FF",
+        "#F5DA66",
+        "#1C1B18",
+        "#48453B",
+        "#5E5A4F"
+      ],
+      "contrast": [],
+      "smallText": [],
+      "touch": [],
+      "unmeasured": []
+    },
+    {
+      "screen": "03-mission-detail.html",
+      "offToken": [],
+      "colors": [
+        "#D3CDBC",
+        "#F3EEDF",
+        "#F5DA66",
+        "#1C1B18",
+        "#33312B",
+        "#5E5A4F",
+        "#48453B"
+      ],
+      "contrast": [],
+      "smallText": [],
+      "touch": [],
+      "unmeasured": []
+    },
+    {
+      "screen": "04-record-result.html",
+      "offToken": [],
+      "colors": [
+        "#F3EEDF",
+        "#D3CDBC",
+        "#24231F",
+        "#F5DA66",
+        "#1C1B18",
+        "#C6B5FF"
+      ],
+      "contrast": [],
+      "smallText": [],
+      "touch": [],
+      "unmeasured": []
+    },
+    {
+      "screen": "04b-record-result-partial.html",
+      "offToken": [],
+      "colors": [
+        "#F3EEDF",
+        "#D3CDBC",
+        "#24231F",
+        "#F5DA66",
+        "#1C1B18",
+        "#C6B5FF"
+      ],
+      "contrast": [],
+      "smallText": [],
+      "touch": [],
+      "unmeasured": []
+    },
+    {
+      "screen": "04c-record-result-shared.html",
+      "offToken": [],
+      "colors": [
+        "#F3EEDF",
+        "#D3CDBC",
+        "#24231F",
+        "#F5DA66",
+        "#1C1B18",
+        "#C6B5FF"
+      ],
+      "contrast": [],
+      "smallText": [],
+      "touch": [],
+      "unmeasured": []
+    },
+    {
+      "screen": "05-record-input.html",
+      "offToken": [],
+      "colors": [
+        "#D3CDBC",
+        "#F3EEDF",
+        "#5E5A4F",
+        "#24231F",
+        "#F5DA66"
+      ],
+      "contrast": [],
+      "smallText": [],
+      "touch": [],
+      "unmeasured": []
+    },
+    {
+      "screen": "05c-record-edit.html",
+      "offToken": [],
+      "colors": [
+        "#D3CDBC",
+        "#F3EEDF",
+        "#5E5A4F",
+        "#24231F",
+        "#F5DA66"
+      ],
+      "contrast": [],
+      "smallText": [],
+      "touch": [],
+      "unmeasured": []
+    },
+    {
+      "screen": "06-record-pending.html",
+      "offToken": [],
+      "colors": [
+        "#F3EEDF",
+        "#D3CDBC",
+        "#24231F",
+        "#F5DA66",
+        "#1C1B18",
+        "#C6B5FF"
+      ],
+      "contrast": [],
+      "smallText": [],
+      "touch": [],
+      "unmeasured": []
+    },
+    {
+      "screen": "07-record-undo.html",
+      "offToken": [],
+      "colors": [
+        "#F3EEDF",
+        "#33312B",
+        "#24231F",
+        "#F5DA66"
+      ],
+      "contrast": [],
+      "smallText": [],
+      "touch": [],
+      "unmeasured": []
+    },
+    {
+      "screen": "07b-today-after-undo.html",
+      "offToken": [],
+      "colors": [
+        "#D3CDBC",
+        "#F3EEDF",
+        "#F5DA66",
+        "#1C1B18",
+        "#33312B",
+        "#48453B",
+        "#24231F",
+        "#5E5A4F",
+        "#C6B5FF"
+      ],
+      "contrast": [],
+      "smallText": [],
+      "touch": [],
+      "unmeasured": []
+    },
+    {
+      "screen": "08-today-all-done.html",
+      "offToken": [],
+      "colors": [
+        "#D3CDBC",
+        "#F3EEDF",
+        "#1C1B18",
+        "#F5DA66",
+        "#48453B",
+        "#C6B5FF"
+      ],
+      "contrast": [],
+      "smallText": [],
+      "touch": [],
+      "unmeasured": []
+    },
+    {
+      "screen": "09-goal-edit.html",
+      "offToken": [],
+      "colors": [
+        "#D3CDBC",
+        "#F3EEDF",
+        "#5E5A4F",
+        "#24231F",
+        "#F5DA66"
+      ],
+      "contrast": [],
+      "smallText": [],
+      "touch": [],
+      "unmeasured": []
+    },
+    {
+      "screen": "10-mission-end-confirm.html",
+      "offToken": [],
+      "colors": [
+        "#F3EEDF",
+        "#33312B",
+        "#24231F",
+        "#F5DA66"
+      ],
+      "contrast": [],
+      "smallText": [],
+      "touch": [],
+      "unmeasured": []
+    },
+    {
+      "screen": "11-mission-detail-member.html",
+      "offToken": [],
+      "colors": [
+        "#D3CDBC",
+        "#F3EEDF",
+        "#F5DA66",
+        "#1C1B18",
+        "#33312B",
+        "#5E5A4F",
+        "#48453B"
+      ],
+      "contrast": [],
+      "smallText": [],
+      "touch": [],
+      "unmeasured": []
+    },
+    {
+      "screen": "12-today-pending-row.html",
+      "offToken": [],
+      "colors": [
+        "#D3CDBC",
+        "#F3EEDF",
+        "#F5DA66",
+        "#1C1B18",
+        "#33312B",
+        "#48453B",
+        "#24231F",
+        "#C6B5FF"
+      ],
+      "contrast": [],
+      "smallText": [],
+      "touch": [],
+      "unmeasured": [
+        {
+          "where": "<span> \"저장하고 있어요\"",
+          "why": "배경이 이미지나 그라데이션"
+        }
+      ]
+    },
+    {
+      "screen": "13-success-rule-edit.html",
+      "offToken": [],
+      "colors": [
+        "#D3CDBC",
+        "#F3EEDF",
+        "#5E5A4F",
+        "#24231F",
+        "#F5DA66"
+      ],
+      "contrast": [],
+      "smallText": [],
+      "touch": [],
+      "unmeasured": []
+    },
+    {
+      "screen": "14-record-not-saved.html",
+      "offToken": [],
+      "colors": [
+        "#1C1B18",
+        "#F3EEDF",
+        "#D3CDBC",
+        "#48453B",
+        "#24231F",
+        "#F5DA66",
+        "#C6B5FF"
+      ],
+      "contrast": [],
+      "smallText": [],
+      "touch": [],
+      "unmeasured": []
+    },
+    {
+      "screen": "16-visibility-sheet.html",
+      "offToken": [],
+      "colors": [
+        "#F3EEDF",
+        "#D3CDBC",
+        "#24231F",
+        "#F5DA66",
+        "#1C1B18",
+        "#C6B5FF",
+        "#33312B"
+      ],
+      "contrast": [],
+      "smallText": [],
+      "touch": [],
+      "unmeasured": []
+    },
+    {
+      "screen": "16a-visibility-sheet-on.html",
+      "offToken": [],
+      "colors": [
+        "#F3EEDF",
+        "#D3CDBC",
+        "#24231F",
+        "#F5DA66",
+        "#1C1B18",
+        "#C6B5FF"
+      ],
+      "contrast": [],
+      "smallText": [],
+      "touch": [],
+      "unmeasured": []
+    },
+    {
+      "screen": "16b-visibility-sheet-failed.html",
+      "offToken": [],
+      "colors": [
+        "#F3EEDF",
+        "#D3CDBC",
+        "#24231F",
+        "#F5DA66",
+        "#1C1B18",
+        "#C6B5FF",
+        "#33312B"
+      ],
+      "contrast": [],
+      "smallText": [],
+      "touch": [],
+      "unmeasured": []
+    }
+  ]
+}

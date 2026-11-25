@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>01 오늘 탭</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  .head { display: flex; align-items: flex-end; justify-content: space-between; }
+  .head .text { display: flex; flex-direction: column; gap: var(--tight); }
+  .mascot-wrap { display: flex; align-items: center; gap: var(--label); } /* 루프 18: 말풍선을 캐릭터 왼쪽에, 머리 줄 높이 안으로 */
+  .progress { margin-top: var(--row); }
+  .tasks { margin-top: var(--header); }
+</style>
+</head>
+<body>
+<!--
+  화면 메모 · 캐릭터 크기 (루프 18 사람 결정)
+  - 캐릭터 64 → 48. 제목("N개 남았어요")이 캐릭터·말풍선 묶음보다 먼저 보이게. 말풍선은 캐릭터 왼쪽, 꼬리는 캐릭터 쪽(.bubble-side). 묶음 높이가 날짜+제목 높이 안으로 들어와 제목보다 위로 솟지 않음. 아래 루프 15 메모의 64 는 옛 값
+  화면 메모 · 캐릭터 (루프 15 사람 결정)
+  - Mascot wave(인사) 64 + 말풍선. 앱 그림 spider_wave.png
+  - 앱 캐릭터 그림은 포즈 7개(original·wave·cheer·heart·check·shy·curious)마다 따로 있어요. 시안은 img/character/ 에 복사한 실제 그림을 써요 (루프 16)
+  화면 메모 · 미션 그림 (루프 19, 채점표 v3.2 E-3)
+  - 줄 앞 점선 빈 상자 → 앱 목표 그림 36(독서 goal_book, 걷기 goal_walk). 면·원 없음(UX-14, DESIGN 5장 IllustSize 36). 다크는 _dark 그림(<picture> + prefers-color-scheme). 시안 그림은 img/illust/ 복사본
+  화면 메모 · 말풍선 길이 (루프 19, QA N-14)
+  - 말풍선 글은 띄어쓰기 포함 10자까지("먼저 함께 책 읽기" 9자). 미션 이름은 2~30자(D-014)라, 앞말("먼저"·"다음은")을 붙여 10자를 넘으면 앞말을 빼고 미션 이름만 써요. 미션 이름만으로도 10자를 넘거나 글자 확대로 말풍선이 제목과 부딪히면 말풍선을 숨기고 캐릭터만 둬요. 미션 이름을 잘라 "…"로 쓰지 않아요
+  화면 메모 · 화면 읽기 (루프 28 정리: 지금 마크업 기준 한 칸. 옛 루프 25·26·27 화면 읽기 메모를 합침, QA 루프 27 N-26)
+  - 줄 글(div.text)은 aria-hidden. 줄의 이름은 누르는 것(없으면 상태 표시)에 "미션 이름 + 상태 이름(+할 일)"으로 한 번만(DESIGN.md TaskRow). 보이는 글은 그대로
+  | 줄 | 상태 | 읽는 이름 | 설명(aria-describedby) | 누를 수 있는 것 |
+  |---|---|---|---|---|
+  | 함께 책 읽기 | 할 일 | link "함께 책 읽기 20쪽 기록" | 없음(20쪽은 이름 안에) | 1 |
+  | 함께 걷기 | 할 일 | link "함께 걷기 30분 기록" | 없음(30분은 이름 안에) | 1 |
+  - 숨김: 캐릭터 그림 alt=""(말풍선 "먼저 함께 책 읽기"가 말함), 진행 막대 aria-hidden(머리 문장 "2개 남았어요"가 남은 수를 말함, DESIGN.md SegmentProgress). 보이는 캡션 없음
+  - 앱에 넘길 한 줄: 줄마다 Semantics(label: 위 읽는 이름) + 줄 글·막대는 ExcludeSemantics. 바뀌며 알릴 상태가 없어 Semantics(liveRegion) 은 쓰지 않아요
+-->
+<main class="screen">
+  <header class="head">
+    <div class="text">
+      <p class="t-cap">11월 25일 (수)</p>
+      <h1 class="t-title"><span class="highlight">2</span>개 남았어요</h1>
+    </div>
+    <div class="mascot-wrap">
+      <p class="bubble bubble-side">먼저 함께 책 읽기</p>
+      <img class="mascot-48" data-illust="mascot-wave" src="img/character/spider_wave.png" alt="">
+    </div>
+  </header>
+
+  <div class="progress">
+    <div class="segments" aria-hidden="true"><i></i><i></i></div>
+  </div>
+
+  <ul class="tasks row-group" style="list-style:none">
+    <li class="task-row">
+      <picture><source srcset="img/illust/goal_book_dark.svg" media="(prefers-color-scheme: dark)"><img class="illust-36" data-illust="book" src="img/illust/goal_book.svg" alt=""></picture>
+      <div class="text" aria-hidden="true"><p class="t-row">함께 책 읽기</p><p class="t-cap">20쪽</p></div>
+      <a href="05-record-input.html" class="btn btn-primary" aria-label="함께 책 읽기 20쪽 기록">20쪽 기록</a>
+    </li>
+    <li class="task-row">
+      <picture><source srcset="img/illust/goal_walk_dark.svg" media="(prefers-color-scheme: dark)"><img class="illust-36" data-illust="walk" src="img/illust/goal_walk.svg" alt=""></picture>
+      <div class="text" aria-hidden="true"><p class="t-row">함께 걷기</p><p class="t-cap">30분</p></div>
+      <!-- 걷기 입력 시안이 아직 없어 책 읽기 입력(05)으로 임시 연결 -->
+      <a href="05-record-input.html" class="btn btn-record" aria-label="함께 걷기 30분 기록">30분 기록</a>
+    </li>
+  </ul>
+</main>
+<nav class="tabbar" aria-label="하단 탭">
+  <a href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9h16M8 3v4M16 3v4"/></svg>오늘</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4c5-3 9 3 14 0v10c-5 3-9-3-14 0"/></svg>미션</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l1.5-4A8 8 0 1 1 9 18.5z"/></svg>채팅<span class="unread" aria-label="읽지 않은 소식"></span></a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20v-6h4v6M10 20V10h4v10M14 20V5h4v15"/></svg>기록</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>마이</a>
+</nav>
+</body>
+</html>

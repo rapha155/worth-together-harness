@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>03 미션 상세</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  .screen { padding-top: 0; height: 844px; }
+  .head { margin-top: var(--related); display: flex; flex-direction: column; gap: var(--tight); }
+  .head .link { align-self: flex-start; }
+  /* 머리가 48 높이 링크로 끝나 링크 아래 15가 이미 비므로, 첫 구간은 16만 더해 머리→본문 32를 맞춘다 */
+  .first { margin-top: var(--row); }
+  .first .group-label { min-height: 0; }
+  .goal { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
+  .progress { margin-top: var(--row); display: flex; flex-direction: column; gap: var(--related); }
+  .weekly { display: flex; align-items: center; justify-content: space-between; }
+</style>
+</head>
+<body>
+<!--
+  루프 30 (전체 진단 C, copy-rules v1.2 3-2 화면 이름표)
+  - "공동 성공" → "함께 성공"(주간 한 줄, 운영 줄. 13 제목과 같게, 기준 9-c)
+  - "미션 종료" → "미션 끝내기"(10 확인 창과 같게, 기준 9-c)
+  - "그림 바꾸기" 줄 앞 점선 빈 상자 → 지금 미션 그림(goal_book 36, 다크 _dark). DESIGN 5장 "미션 상세 '운영 > 그림 바꾸기'"에서 바꿀 그림을 보여 줌. 면·원 없음(UX-14, E-3)
+  루프 31 (리뷰 P-5, qa X-20)
+  - "그림 바꾸기" 줄 앞 그림(goal_book 36) 뺌. 메뉴 줄은 그림을 그리지 않아요(DESIGN AppListRow "메뉴 아이콘은 그리지 않음"). 다른 운영 줄과 같은 글자만 있는 줄
+  - 머리 캡션 "독서 · 매일 · 6명 참여" → "독서 · 매일". 인원은 본문 "이번 주 6명 중 4명"이 한 번 말해요(copy-rules 3-2)
+-->
+<main class="screen">
+  <nav class="appbar">
+    <a href="02-missions.html" class="icon-btn" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></a>
+  </nav>
+
+  <header class="head">
+    <p class="t-cap-m">독서 · 매일</p>
+    <h1 class="t-title">함께 책 읽기</h1>
+    <p class="t-cap">가상 대학동기 독서모임 · 11월 23일 시작</p>
+    <a href="01-today.html" class="link strong"><span class="highlight">오늘 탭에서 하기</span></a>
+  </header>
+
+  <section class="first" aria-labelledby="l-goal">
+    <h2 class="group-label" id="l-goal"><span><span class="num">01</span>목표와 진행</span></h2>
+    <div class="goal">
+      <p class="t-row">내 하루 목표 20쪽</p>
+      <a href="09-goal-edit.html" class="link">목표 바꾸기</a>
+    </div>
+    <div class="progress">
+      <p class="t-body">이번 주 6명 중 4명이 함께했어요</p>
+      <div class="meter" role="img" aria-label="이번 주 6명 중 4명"><i style="width: 66.7%"></i></div>
+      <div class="weekly">
+        <p class="t-cap">이번 주 함께 성공 1일</p>
+        <a href="#" class="link">주간 리포트 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <section class="section" aria-labelledby="l-ops">
+    <h2 class="group-label" id="l-ops"><span><span class="num">02</span>운영</span></h2>
+    <div class="row-group">
+      <a href="#" class="list-row"><span class="text"><span class="t-body">그림 바꾸기</span></span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a href="13-success-rule-edit.html" class="list-row"><span class="text"><span class="t-body">함께 성공 기준</span></span><span class="value">80%</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a href="10-mission-end-confirm.html" class="list-row"><span class="text"><span class="t-body">미션 끝내기</span></span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a href="#" class="list-row"><span class="text"><span class="t-body">보관하기</span></span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>05 기록 입력</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  /* 공개 대상 줄: 위 질문·칩과 같은 왼쪽 x20 에 맞춤 (my-criteria 7-c) */
+  .bottom-cta .audience { justify-content: flex-start; }
+  .body { margin-top: var(--header); display: flex; flex-direction: column; gap: var(--row); }
+</style>
+</head>
+<body>
+<main class="screen full">
+  <nav class="appbar">
+    <a href="01-today.html" class="icon-btn" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+  </nav>
+
+  <header class="q-head">
+    <p class="t-cap-m">매일 30분 걷기 · 하루 목표 30분</p>
+    <h1 class="t-title">오늘 몇 분 걸었나요?</h1>
+  </header>
+  <div class="body">
+    <div class="stepper">
+      <button class="step" aria-label="5분 줄이기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <p class="t-row" aria-live="polite">30분</p>
+      <button class="step" aria-label="5분 늘리기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+    </div>
+    <div class="chips" role="group" aria-label="빠른 값">
+      <button class="chip" aria-pressed="false">10분</button>
+      <button class="chip" aria-pressed="false">20분</button>
+      <button class="chip" aria-pressed="true">30분</button>
+      <button class="chip" aria-pressed="false">60분</button>
+    </div>
+  </div>
+</main>
+<div class="bottom-cta no-tabbar"><a href="#" class="t-cap audience" aria-label="가상 대학동기 독서모임 6명에게 보여요, 공개 범위 바꾸기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="9" r="3.5"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3 19c.8-3 3-4.5 6-4.5s5.2 1.5 6 4.5M15 15c2.8-.4 5 1 5.5 4"/></svg>가상 대학동기 독서모임 6명에게 보여요</a><a href="04-record-result.html" class="btn btn-primary btn-block">30분 완료</a></div>
+</body>
+</html>
